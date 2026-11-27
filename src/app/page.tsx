@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, PlayCircle, Sparkles } from "lucide-react";
 import { getAllDays } from "@/lib/content-validation";
 import { BrandLogo } from "@/components/BrandLogo";
+import { ViewCounterBadge } from "@/components/ViewCounterBadge";
 
 export default function LandingPage() {
   const days = getAllDays();
@@ -99,8 +100,11 @@ export default function LandingPage() {
         </section>
       </main>
 
-      <footer className="border-t border-[#252b36] py-6 text-center text-xs text-gray-500">
-        Beyond LeetCode — Four-Day Open Learning Reconstruction (Days 1–4)
+      <footer className="border-t border-[#252b36] py-6 px-4">
+        <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+          <span>Beyond LeetCode — Four-Day Open Learning Reconstruction (Days 1–4)</span>
+          <ViewCounterBadge />
+        </div>
       </footer>
     </div>
   );

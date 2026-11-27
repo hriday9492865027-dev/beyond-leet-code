@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Home, Search, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Home, LogOut, Search, X } from "lucide-react";
 import { DayData } from "@/content/types";
 import { BrandLogo } from "./BrandLogo";
 
@@ -12,8 +13,25 @@ interface GurujadaTopBarProps {
 }
 
 export function GurujadaTopBar({ days, activeDay }: GurujadaTopBarProps) {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
+  const [rollNo, setRollNo] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { authenticated?: boolean; rollNo?: string | null } | null) => {
+        if (d?.authenticated && d.rollNo) setRollNo(d.rollNo);
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+    router.push("/login");
+    router.refresh();
+  };
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -66,15 +84,32 @@ export function GurujadaTopBar({ days, activeDay }: GurujadaTopBarProps) {
           </Link>
         </div>
 
-        {/* Search trigger */}
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 rounded-lg border border-[#252b36] bg-[#0b0d11] px-3 py-1.5 text-xs text-gray-400 hover:border-gray-600 hover:text-gray-200 transition-colors"
-        >
-          <Search className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Search lessons &amp; topics...</span>
-        </button>
+        {/* Search trigger + Logged-in Roll No */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="inline-flex items-center gap-2 rounded-lg border border-[#252b36] bg-[#0b0d11] px-3 py-1.5 text-xs text-gray-400 hover:border-gray-600 hover:text-gray-200 transition-colors"
+          >
+            <Search className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Search lessons &amp; topics...</span>
+          </button>
+
+          {rollNo && (
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#252b36] bg-[#0b0d11] px-2.5 py-1.5 text-xs">
+              <span className="font-mono font-medium text-blue-300">{rollNo}</span>
+              <button
+                type="button"
+                onClick={handleLogout}
+                title="Sign out"
+                aria-label="Sign out"
+                className="text-gray-400 hover:text-white transition-colors"
+              >
+                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Search modal */}
