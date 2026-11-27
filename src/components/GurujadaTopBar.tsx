@@ -2,9 +2,9 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Home, Search, X } from "lucide-react";
 import { DayData } from "@/content/types";
+import { BrandLogo } from "./BrandLogo";
 
 interface GurujadaTopBarProps {
   days: DayData[];
@@ -51,13 +51,7 @@ export function GurujadaTopBar({ days, activeDay }: GurujadaTopBarProps) {
             <Home className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Home</span>
           </Link>
-          <Image
-            src="/logo.png"
-            alt="Beyond LeetCode logo"
-            width={24}
-            height={24}
-            className="h-6 w-6 rounded-md object-contain"
-          />
+          <BrandLogo size="sm" showWordmark={false} />
           <span className="font-semibold text-white">Gurujada</span>
           <span className="text-gray-600 hidden sm:inline">|</span>
           <span className="text-gray-300 hidden sm:inline">

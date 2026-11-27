@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   BookOpen,
   CheckCircle2,
@@ -18,6 +17,7 @@ import {
 } from "lucide-react";
 import { DayData, LessonPage } from "@/content/types";
 import { useProgress } from "./ProgressContext";
+import { BrandLogo } from "./BrandLogo";
 
 interface CourseSidebarProps {
   days: DayData[];
@@ -81,15 +81,9 @@ export function CourseSidebar({ days, activeDay, activePageSlug }: CourseSidebar
         </div>
 
         <div className="mt-3 flex items-center gap-2.5">
-          <Image
-            src="/logo.png"
-            alt="Beyond LeetCode logo"
-            width={32}
-            height={32}
-            className="h-8 w-8 shrink-0 rounded-lg object-contain"
-          />
+          <BrandLogo size="md" showWordmark={false} />
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+            <p className="text-[11px] font-bold uppercase tracking-wider bg-gradient-to-r from-[#22e5ff] to-[#7c6bff] bg-clip-text text-transparent">
               Beyond LeetCode
             </p>
             <h2 className="mt-0.5 text-sm font-semibold text-white truncate">
