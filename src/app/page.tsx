@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, CheckCircle2, PlayCircle, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, PlayCircle, Sparkles } from "lucide-react";
 import { getAllDays } from "@/lib/content-validation";
 import { BrandLogo } from "@/components/BrandLogo";
 
@@ -95,37 +95,6 @@ export default function LandingPage() {
                 </Link>
               );
             })}
-          </div>
-
-          {/* Features */}
-          <div className="mt-14 grid grid-cols-1 gap-4 rounded-xl border border-[#252b36] bg-[#13161c] p-6 sm:grid-cols-3">
-            <div className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 text-emerald-400 shrink-0" aria-hidden="true" />
-              <div>
-                <h3 className="text-sm font-semibold text-white">No Account Required</h3>
-                <p className="mt-1 text-xs text-gray-400">
-                  Your lesson progress and scratchpad notes save locally in your browser.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <PlayCircle className="mt-0.5 h-5 w-5 text-blue-400 shrink-0" aria-hidden="true" />
-              <div>
-                <h3 className="text-sm font-semibold text-white">25 Lesson Videos</h3>
-                <p className="mt-1 text-xs text-gray-400">
-                  Original walkthrough clips embedded directly in each matching lesson.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <BookOpen className="mt-0.5 h-5 w-5 text-amber-400 shrink-0" aria-hidden="true" />
-              <div>
-                <h3 className="text-sm font-semibold text-white">Source-Faithful Exercises</h3>
-                <p className="mt-1 text-xs text-gray-400">
-                  Practice sheets and timed tests reconstructed directly from workshop records.
-                </p>
-              </div>
-            </div>
           </div>
         </section>
       </main>
