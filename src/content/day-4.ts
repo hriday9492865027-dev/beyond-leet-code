@@ -207,7 +207,7 @@ export const day4Data: DayData = {
           "heading": "6 . The trap",
           "lines": [
             "Many students write low - mid when the middle is too small. The middle is already ruled out, so it must",
-            "9o.",
+            "90.",
             "Question · Choose one answer",
             "A student searches the greenhouse readings for the first reading of at least 30, but writes low = nid",
             "when the middle is too small:",
@@ -1050,7 +1050,7 @@ export const day4Data: DayData = {
       "questionNumber": 3,
       "totalQuestions": 20,
       "type": "single-choice",
-      "prompt": "A district office keeps the yearly incomes of n = 100,000 families in a sorted list, smallest first, each a whole number up to 10^9. The list never changes. The office will be asked q = 100,o00 questions of one kind: how many families earn less than X? Example: [8, 12, 12, 20, 35, 5] and X = 20 gives 3.",
+      "prompt": "A district office keeps the yearly incomes of n = 100,000 families in a sorted list, smallest first, each a whole number up to 10^9. The list never changes. The office will be asked q = 100,000 questions of one kind: how many families earn less than X? Example: [8, 12, 12, 20, 35, 5] and X = 20 gives 3.",
       "sourceScreenshot": "Screenshot 2026-11-22 075613.png",
       "verification": "TRANSCRIBED",
       "correctAnswer": null
@@ -1100,7 +1100,7 @@ export const day4Data: DayData = {
       "questionNumber": 7,
       "totalQuestions": 20,
       "type": "single-choice",
-      "prompt": "A water tanker must visit k stands, chosen from n ≤ 10o,oo0 possible stand positions on a straight road. The positions are sorted, each a whole number of metres up to 10^9. The driver wants the smallest gap between two chosen stands to be as large as possible. Example: positions [2, 5, 6, 9, 14, 15, 2o] and k = 3 give 7 (the stands 2, 9 and 20). A computer does about 10^9 simple steps in a second. Which plan is right?",
+      "prompt": "A water tanker must visit k stands, chosen from n ≤ 100,000 possible stand positions on a straight road. The positions are sorted, each a whole number of metres up to 10^9. The driver wants the smallest gap between two chosen stands to be as large as possible. Example: positions [2, 5, 6, 9, 14, 15, 20] and k = 3 give 7 (the stands 2, 9 and 20). A computer does about 10^9 simple steps in a second. Which plan is right?",
       "options": [
         "Slide a window of k stands along the list and take the window with the widest span.",
         "Binary search on the gap g. To test g, walk along the positions and take a stand whenever it is at least g from the last one. g works if at least k stands are taken.",
@@ -1134,7 +1134,7 @@ export const day4Data: DayData = {
       "questionNumber": 9,
       "totalQuestions": 20,
       "type": "numeric",
-      "prompt": "A school ground has flag posts at the sorted positions [1, 3, 4, 8, 1e, 12] metres. The sports teacher Search for the last yes with low = 1, high = 11 and the middle rounded up, (low + high + 1) // 2. To test a gap g, walk left to right and take a post whenever it is at least g from the last one taken. What is the answer? Write the posts taken on each line.",
+      "prompt": "A school ground has flag posts at the sorted positions [1, 3, 4, 8, 10, 12] metres. The sports teacher Search for the last yes with low = 1, high = 11 and the middle rounded up, (low + high + 1) // 2. To test a gap g, walk left to right and take a post whenever it is at least g from the last one taken. What is the answer? Write the posts taken on each line.",
       "sourceScreenshot": "Screenshot 2026-11-22 080157.png",
       "verification": "TRANSCRIBED",
       "correctAnswer": null
@@ -1162,7 +1162,7 @@ export const day4Data: DayData = {
       "questionNumber": 12,
       "totalQuestions": 20,
       "type": "single-choice",
-      "prompt": "A scholarship committee has the marks of n ≤ 100,000 students in a sorted list, smallest first. It wants the position (counting from O) of the first student whose marks are at least X, or n if there is none. A classmate's solution: low, high = 0, n while low < high: print(low) It prints the right answer for both samples: [4, 8, 12] with X = 9 (position 2) and [2, 6, 9] with X = 10 (position 3). Which one input shows that the code is wrong? Work each input by hand and write what the code prints and what the true position is.",
+      "prompt": "A scholarship committee has the marks of n ≤ 100,000 students in a sorted list, smallest first. It wants the position (counting from 0) of the first student whose marks are at least X, or n if there is none. A classmate's solution: low, high = 0, n while low < high: print(low) It prints the right answer for both samples: [4, 8, 12] with X = 9 (position 2) and [2, 6, 9] with X = 10 (position 3). Which one input shows that the code is wrong? Work each input by hand and write what the code prints and what the true position is.",
       "options": [
         "mid = (low + high) // 2 if marks[mid] <= X: low = mid + 1 else: high = mid",
         "marks = [5, 5, 5].X = 7"
@@ -1177,10 +1177,11 @@ export const day4Data: DayData = {
       "questionNumber": 13,
       "totalQuestions": 20,
       "type": "unknown",
-      "prompt": "A garden nursery wants the smallest whole side x (in metres) of a square plot whose area x x x is at least N square metres. A solution found online is shown below. It prints the right answer for both samples: N = 12 (answer 4) and N = 8 (answer 3). On N = 16 it prints 3, but the true side is 4, because 3 x 3 = 9 is below 16. Select the line that throws away a possible answer. Select the words that answer the question. Select a selected word again to undo it. low, high = 1, N while low < high: mid = (low + high) // 2 if mid * mid >= N: high = mid - 1 else: low = mid + 1 print(low)",
+      "prompt": "A garden nursery wants the smallest whole side x (in metres) of a square plot whose area x × x is at least N square metres. A solution found online is shown below. It prints the right answer for both samples: N = 12 (answer 4) and N = 8 (answer 3). On N = 16 it prints 3, but the true side is 4, because 3 × 3 = 9 is below 16. Select the line that throws away a possible answer.",
       "sourceScreenshot": "Screenshot 2026-11-22 080406.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "low, high = 1, N\nwhile low < high:\n    mid = (low + high) // 2\n    if mid * mid >= N:\n        high = mid - 1\n    else:\n        low = mid + 1\nprint(low)"
     },
     {
       "id": "day4-exercises-q14",
@@ -1199,13 +1200,18 @@ export const day4Data: DayData = {
       "questionNumber": 16,
       "totalQuestions": 20,
       "type": "single-choice",
-      "prompt": "A paving contractor wants the largest whole side x (in decimetres) of a square paver whose area x x x is at most N. A classmate's solution: low, high = 1, N while low < high: print(low) It prints the right answer for both samples: N = 3 (answer 1) and N = 14 (answer 3). Which one input makes the code run for ever? Work each input by hand and write what happens.",
+      "prompt": "A paving contractor wants the largest whole side x (in decimetres) of a square paver whose area x × x is at most N. A classmate's solution:",
       "options": [
-        "mid = (low + high) // 2 if mid * mid <= N: low = mid else: high = mid - 1"
+        "N = 9",
+        "N = 4",
+        "N = 12",
+        "N = 16"
       ],
       "sourceScreenshot": "Screenshot 2026-11-22 080507.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "low, high = 1, N\nwhile low < high:\n    mid = (low + high) // 2\n    if mid * mid <= N:\n        low = mid\n    else:\n        high = mid - 1\nprint(low)",
+      "promptAfterCode": "It prints the right answer for both samples: N = 3 (answer 1) and N = 14 (answer 3). Which one input makes the code run for ever? Work each input by hand and write what happens."
     },
     {
       "id": "day4-exercises-q17",
@@ -1281,11 +1287,11 @@ export const day4Data: DayData = {
       "questionNumber": 4,
       "totalQuestions": 4,
       "type": "numeric",
-      "prompt": "Yesterday the notebook looked for a total. Today a handbag stall writes 1 for a sale and 0 for no sale: [e, 1, 1, 0, 1, 1, 1, 0, a] (like LeetCode 525, Contiguous Array). What is the longest run with as many 1s as Os? Change each 0 into -1 and keep the first day of each total. Yourwholenumber 2 Maths keyboard",
+      "prompt": "Yesterday the notebook looked for a total. Today a handbag stall writes 1 for a sale and 0 for no sale: [0, 1, 1, 0, 1, 1, 1, 0, 0] (like LeetCode 525, Contiguous Array). What is the longest run with as many 1s as 0s? Change each 0 into -1 and keep the first day of each total. Yourwholenumber 2 Maths keyboard",
       "correctAnswer": "Your answer",
       "sourceScreenshot": "Day-4.mp4 @ 00:25",
       "verification": "TRANSCRIBED",
-      "feedback": "Worked solution With each 0 written as -1 the values are -1, 1, 1, -1, 1, 1, 1, 1, -1. The totals so far are -1, 0, 1, 0, 1, 2, 3, 2, 1, with 0 before day 1. The total 1 first appears at index 2 and again at index 8. The run between them, indices 3 to 8, has as many 1s as Os and is 6 days long. No other pair of equal totals is further apart."
+      "feedback": "Worked solution With each 0 written as -1 the values are -1, 1, 1, -1, 1, 1, 1, 1, -1. The totals so far are -1, 0, 1, 0, 1, 2, 3, 2, 1, with 0 before day 1. The total 1 first appears at index 2 and again at index 8. The run between them, indices 3 to 8, has as many 1s as 0s and is 6 days long. No other pair of equal totals is further apart."
     },
     {
       "id": "day4-test-2-q1",
@@ -1293,7 +1299,7 @@ export const day4Data: DayData = {
       "questionNumber": 1,
       "totalQuestions": 12,
       "type": "single-choice",
-      "prompt": "An emporium lists the prices of 7 items, sorted from the cheapest: p = [40, 55, 70, 90, 110, 140, 15o] rupees. A tourist wants two items that cost exactly 195 together. You use two fingers, one at each end of the list. After the first step, the left finger is on R55 and the right finger is on 150. What do you do next?",
+      "prompt": "An emporium lists the prices of 7 items, sorted from the cheapest: p = [40, 55, 70, 90, 110, 140, 150] rupees. A tourist wants two items that cost exactly 195 together. You use two fingers, one at each end of the list. After the first step, the left finger is on R55 and the right finger is on 150. What do you do next?",
       "options": [
         "Move the left finger right, because 55 is too small.",
         "Move both fingers, one step each.",
@@ -1310,10 +1316,12 @@ export const day4Data: DayData = {
       "questionNumber": 2,
       "totalQuestions": 12,
       "type": "numeric",
-      "prompt": "A tea estate has 7 sacks, sorted by weight in kg: a = [6, 9, 13, 17, 21, 26, 3o]. A buyer wants three sacks that weigh exactly 6o kg together. This code stops at the first answer: T = 60 for i in 0 .. n-3: left = i + 1 right = n - 1 while left < right: total = a[i] + a[left] + a[right] if total - T: print(a[i], a[left], a[right]) stop elif total < T: left = left + 1",
+      "prompt": "A tea estate has 7 sacks, sorted by weight in kg: a = [6, 9, 13, 17, 21, 26, 30]. A buyer wants three sacks that weigh exactly 60 kg together. This code stops at the first answer:",
       "sourceScreenshot": "Screenshot 2026-11-22 143418.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "T = 60\nfor i in 0 .. n-3:\n    left = i + 1\n    right = n - 1\n    while left < right:\n        total = a[i] + a[left] + a[right]\n        if total == T:\n            print(a[i], a[left], a[right])\n            stop\n        elif total < T:\n            left = left + 1\n        else:\n            right = right - 1",
+      "promptAfterCode": "How many times does the line total = a[i] + a[left] + a[right] run before the code stops?"
     },
     {
       "id": "day4-test-2-q3",
@@ -1338,17 +1346,18 @@ export const day4Data: DayData = {
       "questionNumber": 4,
       "totalQuestions": 12,
       "type": "single-choice",
-      "prompt": "An agarbatti factory gets these orders (in hundreds of boxes) on 8 days: a = [3, 1, 4, 2, 5, 1, 3, 2]. A shop wants the shortest run of days in a row with at least 9 orders. The window code has four places, (1) to (4). The line best = min(best, r - 1 = 0; s = 0; best = n + 1 for r in 0 .. n-1: print(best) Where must the line go?",
+      "prompt": "An agarbatti factory gets these orders (in hundreds of boxes) on 8 days: a = [3, 1, 4, 2, 5, 1, 3, 2]. A shop wants the shortest run of days in a row with at least 9 orders. The window code has four places, (1) to (4). The line best = min(best, r - l + 1) goes in only one of them:",
       "options": [
-        "1 + 1) goes in only one of them:",
-        "= s + a[r] # (1) while s >= 9: # (2) s = s - a[1]i 1=1+1 #(3) # (4)",
         "At (1)",
         "At (2)",
-        "At (3)"
+        "At (3)",
+        "At (4)"
       ],
       "sourceScreenshot": "Screenshot 2026-11-22 143525.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "l = 0; s = 0; best = n + 1\nfor r in 0 .. n-1:\n    s = s + a[r]\n    # (1)\n    while s >= 9:\n        # (2)\n        s = s - a[l]; l = l + 1\n        # (3)\n    # (4)\nprint(best)",
+      "promptAfterCode": "Where must the line go?"
     },
     {
       "id": "day4-test-2-q5",
@@ -1362,15 +1371,36 @@ export const day4Data: DayData = {
       "correctAnswer": null
     },
     {
+      "id": "day4-test-2-q6",
+      "context": "test-2",
+      "questionNumber": 6,
+      "totalQuestions": 12,
+      "type": "single-choice",
+      "prompt": "A coconut farm records the nuts picked on 7 days, in hundreds: a = [3, 4, 1, 3, 4, 6, 2]. No number is negative. This window code finds the longest run of days with a total of at most 9:",
+      "code": "l = 0; s = 0; best = 0\nfor r in 0 .. n-1:\n    s = s + a[r]\n    while s > 9:\n        s = s - a[l]; l = l + 1\n    best = max(best, r - l + 1)",
+      "promptAfterCode": "After day 5 the window is days 3 to 5, with a total of 8. Now day 6 comes in. What happens?",
+      "options": [
+        "Day 3 leaves. The window is days 4 to 6, with a total of 13.",
+        "Days 3, 4 and 5 leave. The window is day 6 alone, with a total of 6.",
+        "Day 6 is not added. The window stays days 3 to 5, with a total of 8.",
+        "Days 3 and 4 leave. The window is days 5 and 6, with a total of 10."
+      ],
+      "correctAnswer": null,
+      "sourceScreenshot": "Screenshot 2026-11-22 143613.png",
+      "verification": "VERIFIED"
+    },
+    {
       "id": "day4-test-2-q7",
       "context": "test-2",
       "questionNumber": 7,
       "totalQuestions": 12,
       "type": "numeric",
-      "prompt": "A silk showroom writes the cash change of each day in thousands of rupees, minus when more went out: a : [2, -2, 3, -1, -2, 4, -4, 1]. This code counts the runs of days with total exactly K = 3, using the notebook seen: seen = {0: 1] total = 0 answer = 0 for day in 1 .. n: total = total + a[day - 1] answer = answer + seen.get(total - 3, 0) seen[total] = seen.get(total, 0) + 1 Day 6 has just been processed. What number is stored in seen[o]?",
+      "prompt": "A silk showroom writes the cash change of each day in thousands of rupees, minus when more went out: a = [2, -2, 3, -1, -2, 4, -4, 1]. This code counts the runs of days with total exactly K = 3, using the notebook seen:",
       "sourceScreenshot": "Screenshot 2026-11-22 143631.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "seen = {0: 1}\ntotal = 0\nanswer = 0\nfor day in 1 .. n:\n    total = total + a[day - 1]\n    answer = answer + seen.get(total - 3, 0)\n    seen[total] = seen.get(total, 0) + 1",
+      "promptAfterCode": "Day 6 has just been processed. What number is stored in seen[0]?"
     },
     {
       "id": "day4-test-2-q8",
@@ -1378,14 +1408,16 @@ export const day4Data: DayData = {
       "questionNumber": 8,
       "totalQuestions": 12,
       "type": "single-choice",
-      "prompt": "An akhada notes for 9 days whether a wrestler came (1) or missed (0): a = [1, 1, 0, 1, 0, 0, 1, 1, 1J. A run is balanced when it has as many 1s as Os. The longest balanced run is 6 days. This code finds it, but one line is missing: first = {0: 0] total = 0 best = 0 for day in 1 .. n:",
+      "prompt": "An akhada notes for 9 days whether a wrestler came (1) or missed (0): a = [1, 1, 0, 1, 0, 0, 1, 1, 1]. A run is balanced when it has as many 1s as 0s. The longest balanced run is 6 days. This code finds it, but one line is missing:",
       "options": [
         "x = a[day - 1]",
         "if total in first: best = max(best, day - first[total]) else: first[total] = day"
       ],
       "sourceScreenshot": "Screenshot 2026-11-22 143703.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "first = {0: 0}\ntotal = 0\nbest = 0\nfor day in 1 .. n:\n    x = a[day - 1]\n    ______________________\n    if total in first:\n        best = max(best, day - first[total])\n    else:\n        first[total] = day\nprint(best)",
+      "promptAfterCode": "Which line makes it print 6?"
     },
     {
       "id": "day4-test-2-q9",
@@ -1393,13 +1425,18 @@ export const day4Data: DayData = {
       "questionNumber": 9,
       "totalQuestions": 12,
       "type": "single-choice",
-      "prompt": "A puppet theatre notes the change in its ticket count on each day: a = [7, -7, 9]. This code should count the runs of days with total exactly K: seen = [0: 1] total = 0 answer = 0 for x in a: print(answer) With K = 0 it prints 4, but only one run (days 1 and 2) has a total of o. Which one change fixes the code for every input?",
+      "prompt": "A puppet theatre notes the change in its ticket count on each day: a = [7, -7, 9]. This code should count the runs of days with total exactly K:",
       "options": [
-        "total = total + x seen[total] = seen.get(total, 0) + 1 answer = answer + seen.get(total - K, 0)"
+        "Start with seen = {}.",
+        "Look up total + K instead of total - K.",
+        "Subtract 1 from answer on each day.",
+        "Look up first, then write today's total: swap the last two lines of the loop."
       ],
       "sourceScreenshot": "Screenshot 2026-11-22 143731.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "seen = {0: 1}\ntotal = 0\nanswer = 0\nfor x in a:\n    total = total + x\n    seen[total] = seen.get(total, 0) + 1\n    answer = answer + seen.get(total - K, 0)\nprint(answer)",
+      "promptAfterCode": "With K = 0 it prints 4, but only one run (days 1 and 2) has a total of 0. Which one change fixes the code for every input?"
     },
     {
       "id": "day4-test-2-q10",
@@ -1424,10 +1461,12 @@ export const day4Data: DayData = {
       "questionNumber": 11,
       "totalQuestions": 12,
       "type": "numeric",
-      "prompt": "A mango orchard has 4 trees with trees = [43, 50, 35, 44] mangoes. Each tree's mangoes are packed in full boxes of the same size, and left-over mangoes are thrown away. The orchard needs at least 10 boxes, and wants the largest box size. This code finds it: low, high = 1, 50 while low < high: mid = (low + high + 1) // 2 boxes = 0 for t in trees: boxes = boxes + t // mid if boxes >= 10: low = mid else: high = mid - 1",
+      "prompt": "A mango orchard has 4 trees with trees = [43, 50, 35, 44] mangoes. Each tree's mangoes are packed in full boxes of the same size, and left-over mangoes are thrown away. The orchard needs at least 10 boxes, and wants the largest box size. This code finds it:",
       "sourceScreenshot": "Screenshot 2026-11-22 143810.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "low, high = 1, 50\nwhile low < high:\n    mid = (low + high + 1) // 2\n    boxes = 0\n    for t in trees:\n        boxes = boxes + t // mid\n    if boxes >= 10:\n        low = mid\n    else:\n        high = mid - 1\nprint(low)",
+      "promptAfterCode": "What is mid in the third round of the loop?"
     },
     {
       "id": "day4-test-2-q12",
@@ -1437,7 +1476,7 @@ export const day4Data: DayData = {
       "type": "single-choice",
       "prompt": "A kulfi stall must send 600 kulfis in x vans, with x from 1 to 60. It wants the smallest x for which a test says yes, and it will find x by halving: test the middle x, then throw away one half. Which of these tests can be used with halving?",
       "options": [
-        "Does x share the 6oo kulfis exactly, with none left over?",
+        "Does x share the 600 kulfis exactly, with none left over?",
         "Is 600 - x, rounded down, exactly 40?",
         "Is 600 - x, rounded up, at most 40?",
         "Are at most 4 kulfis left over when 600 are shared among x vans?"

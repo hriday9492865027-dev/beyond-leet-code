@@ -87,6 +87,18 @@ export function QuestionRenderer({
           {question.prompt}
         </p>
 
+        {question.code && (
+          <pre className="mt-4 overflow-x-auto rounded-lg border border-[#252b36] bg-[#0b0d11] p-4 font-mono text-xs leading-relaxed text-gray-100">
+            <code>{question.code}</code>
+          </pre>
+        )}
+
+        {question.promptAfterCode && (
+          <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-gray-100">
+            {question.promptAfterCode}
+          </p>
+        )}
+
         {/* Answer form */}
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {question.options && question.options.length > 0 ? (

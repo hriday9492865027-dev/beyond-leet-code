@@ -769,7 +769,7 @@ export const day3Data: DayData = {
       "questionNumber": 1,
       "totalQuestions": 20,
       "type": "match",
-      "prompt": "A land records office keeps n ≤ 200,000 survey numbers in a sorted list, smallest first. Each is a whole number up to 10^9, and the list never changes. Clerks send q ≤ 100,000 questions. Each question gives a number X and asks for the position (counting from O) of the first survey number that is at least X, or n if there is none. Example: [12, 18, 25, 31, 44, 50, 67] and X = 30 gives position 3 (the number 31).",
+      "prompt": "A land records office keeps n ≤ 200,000 survey numbers in a sorted list, smallest first. Each is a whole number up to 10^9, and the list never changes. Clerks send q ≤ 100,000 questions. Each question gives a number X and asks for the position (counting from 0) of the first survey number that is at least X, or n if there is none. Example: [12, 18, 25, 31, 44, 50, 67] and X = 30 gives position 3 (the number 31).",
       "sourceScreenshot": "Screenshot 2026-11-22 075445.png",
       "verification": "TRANSCRIBED",
       "correctAnswer": null
@@ -780,7 +780,7 @@ export const day3Data: DayData = {
       "questionNumber": 2,
       "totalQuestions": 20,
       "type": "single-choice",
-      "prompt": "An ice-cream parlour counts the cones sold on each of n ≤ 10o,oo0 days. Each count is a whole number from O to 10^9. The owner wants the busiest stretch of k days in a row: the largest total over any k consecutive days. The number k is given. Example: [8, 1, 1, 8, 5, 5, 4] and k = 3. The answer is 18 (the days 8, 5, 5). Ask the three questions: pair or run? Is the length given? Then choose the method.",
+      "prompt": "An ice-cream parlour counts the cones sold on each of n ≤ 100,000 days. Each count is a whole number from 0 to 10^9. The owner wants the busiest stretch of k days in a row: the largest total over any k consecutive days. The number k is given. Example: [8, 1, 1, 8, 5, 5, 4] and k = 3. The answer is 18 (the days 8, 5, 5). Ask the three questions: pair or run? Is the length given? Then choose the method.",
       "options": [
         "Sort the counts and add the k largest.",
         "Add the first k days. Then slide the window: add the day coming in and drop the day going out. Keep the largest total.",
@@ -797,7 +797,7 @@ export const day3Data: DayData = {
       "questionNumber": 3,
       "totalQuestions": 20,
       "type": "single-choice",
-      "prompt": "A laundry shop writes a ticket number for each of n ≤ 100,oo0 bundles, in the order they came, each a whole number up to 10^9. Tickets with an odd number belong to another shop. Remove them in place: no second list, the even numbers keep their order, and you say how many remain. Example: 1, 6, 3, 4, 2 becomes 6, 4, 2, with 3 remaining. The question is not about a pair or a total. Which method fits the time and the memory?",
+      "prompt": "A laundry shop writes a ticket number for each of n ≤ 100,000 bundles, in the order they came, each a whole number up to 10^9. Tickets with an odd number belong to another shop. Remove them in place: no second list, the even numbers keep their order, and you say how many remain. Example: 1, 6, 3, 4, 2 becomes 6, 4, 2, with 3 remaining. The question is not about a pair or a total. Which method fits the time and the memory?",
       "options": [
         "The reader looks at each ticket. When it is even, copy it to the place the writer marks and move the writer on by 1.",
         "Walk along the list, delete each odd ticket when you find it, and go on to the next index.",
@@ -848,7 +848,7 @@ export const day3Data: DayData = {
       "questionNumber": 6,
       "totalQuestions": 20,
       "type": "single-choice",
-      "prompt": "A sugarcane juice stall counts the glasses sold in each hour, in order. There are n ≤ 100,oo0 hours and each count is a whole number from 0 to 10^9 (some hours sell none). What is the longest run of hours whose total is at most K glasses? Example: [3, 1, 4, 1, 5, 2, 6] and K = 7. The longest run has 3 hours (for example 1, 4, 1 with total 6]. No count is negative. Pair or run? Any minus numbers? Longest, or exact? Then choose.",
+      "prompt": "A sugarcane juice stall counts the glasses sold in each hour, in order. There are n ≤ 100,000 hours and each count is a whole number from 0 to 10^9 (some hours sell none). What is the longest run of hours whose total is at most K glasses? Example: [3, 1, 4, 1, 5, 2, 6] and K = 7. The longest run has 3 hours (for example 1, 4, 1 with total 6]. No count is negative. Pair or run? Any minus numbers? Longest, or exact? Then choose.",
       "options": [
         "Keep running totals with a notebook of the first day of each total, and look up the total minus K.",
         "Sort the counts, then put one finger at each end.",
@@ -865,7 +865,7 @@ export const day3Data: DayData = {
       "questionNumber": 7,
       "totalQuestions": 20,
       "type": "single-choice",
-      "prompt": "A pani puri cart counts the plates sold in each hour, in order. There are n ≤ 10o,ooo hours and each count is a whole number from 1 to 10^9. What is the fewest hours in a row that together sold at least S plates? Example: [6, 3, 1, 5, 1, 1, 4] and S = 13. The answer is 4 hours (6, 3, 1, 5 sell 15). Pair or run? Any minus numbers? Shortest, or exact? Then choose.",
+      "prompt": "A pani puri cart counts the plates sold in each hour, in order. There are n ≤ 100,000 hours and each count is a whole number from 1 to 10^9. What is the fewest hours in a row that together sold at least S plates? Example: [6, 3, 1, 5, 1, 1, 4] and S = 13. The answer is 4 hours (6, 3, 1, 5 sell 15). Pair or run? Any minus numbers? Shortest, or exact? Then choose.",
       "options": [
         "from the left.",
         "Sort the hours from the biggest and add them until the total reaches S.",
@@ -899,7 +899,7 @@ export const day3Data: DayData = {
       "questionNumber": 9,
       "totalQuestions": 20,
       "type": "match",
-      "prompt": "An auto-rickshaw stand lists the fares of n ≤ 5oo trips, sorted from the lowest to the highest, each a whole number up to 10^9. The union wants four different trips whose fares add up to exactly T. Example: fares [1, 2, 3, 5, 9, 20] and T = 15. The answer is yes (1 + 2 + 3 + 9).",
+      "prompt": "An auto-rickshaw stand lists the fares of n ≤ 500 trips, sorted from the lowest to the highest, each a whole number up to 10^9. The union wants four different trips whose fares add up to exactly T. Example: fares [1, 2, 3, 5, 9, 20] and T = 15. The answer is yes (1 + 2 + 3 + 9).",
       "sourceScreenshot": "Screenshot 2026-11-22 061651.png",
       "verification": "TRANSCRIBED",
       "correctAnswer": null
@@ -954,7 +954,7 @@ export const day3Data: DayData = {
       "questionNumber": 13,
       "totalQuestions": 20,
       "type": "put-in-order",
-      "prompt": "A godown register lists the stock change each day: a - [3, -1, 2, 1, -2, 2]. A negative number means goods went out. Put the lines in order so that the code prints the number of runs of days whose total is exactly K, here K = 3. K may also be 0 in other tests.",
+      "prompt": "A godown register lists the stock change each day: a = [3, -1, 2, 1, -2, 2]. A negative number means goods went out. Put the lines in order so that the code prints the number of runs of days whose total is exactly K, here K = 3. K may also be 0 in other tests.",
       "sourceScreenshot": "Screenshot 2026-11-22 061943.png",
       "verification": "TRANSCRIBED",
       "correctAnswer": null
@@ -987,7 +987,7 @@ export const day3Data: DayData = {
       "questionNumber": 16,
       "totalQuestions": 20,
       "type": "numeric",
-      "prompt": "A gym records the members who joined minus the members who left each day: a - [2, 2, -3, -2, 3, -2, 3, -1] (days 0 to 7). Find the length of the longest run of days that has a total of exactly K = 3. Use the notebook of first days. It starts with O on day -1. Each day, look up (total - K), measure, and write the total only if it is new. Write one row for each day.",
+      "prompt": "A gym records the members who joined minus the members who left each day: a = [2, 2, -3, -2, 3, -2, 3, -1] (days 0 to 7). Find the length of the longest run of days that has a total of exactly K = 3. Use the notebook of first days. It starts with O on day -1. Each day, look up (total - K), measure, and write the total only if it is new. Write one row for each day.",
       "sourceScreenshot": "Screenshot 2026-11-22 062154.png",
       "verification": "TRANSCRIBED",
       "correctAnswer": null
@@ -1024,7 +1024,7 @@ export const day3Data: DayData = {
       "questionNumber": 19,
       "totalQuestions": 20,
       "type": "single-choice",
-      "prompt": "A lottery stall prints a small whole number code on each ticket. The auditor wants the number of runs of tickets in a row whose codes have XoR exactly K. (XOR of a run is the codes combined with ^, and the XOR of no codes is 0.) A classmate's solution: seen = {0: 1] count, P = 0, 0 for x in codes: print(count) It prints the right answer for both samples: [3, 5, 6] with K = 0 (answer 1) and [2, 2] with K = 0 (answer 1). Which one input shows that the code is wrong? Work each input by hand and write what the code prints and what the true count is.",
+      "prompt": "A lottery stall prints a small whole number code on each ticket. The auditor wants the number of runs of tickets in a row whose codes have XOR exactly K. (XOR of a run is the codes combined with ^, and the XOR of no codes is 0.) A classmate's solution: seen = {0: 1] count, P = 0, 0 for x in codes: print(count) It prints the right answer for both samples: [3, 5, 6] with K = 0 (answer 1) and [2, 2] with K = 0 (answer 1). Which one input shows that the code is wrong? Work each input by hand and write what the code prints and what the true count is.",
       "options": [
         "P=p^x count = count + seen.get(p - K, o) seen[p] = seen.get(p, 0) + 1"
       ],
@@ -1038,10 +1038,12 @@ export const day3Data: DayData = {
       "questionNumber": 20,
       "totalQuestions": 20,
       "type": "unknown",
-      "prompt": "A scooter showroom has the sales of n = 5 days: a = [3, 5, 2, 6, 4] (days 1 to 5). A classmate builds running totals and answers \"total sales from day i to dayj\" (days counted from 1): n=5 P = [0] * (n + 1) # P[0] = 0 for k in 1 .. n - 1: P[k] = P[k - 1] + a[k] # a[k] is the sales of day k def total(i, j): return P[j] - P[i - 1] It gave the right answer for both samples: total(1, 3) and total(2, 4). Work each of the four queries below by hand. For each one, tick every statement that is true. At least one statement is true for every query. (q) (A) (B) () Columns RowS (o) The ranae ends on dav 5 fheasfdav",
+      "prompt": "A scooter showroom has the sales of n = 5 days: a = [3, 5, 2, 6, 4] (days 1 to 5). A classmate builds running totals and answers \"total sales from day i to day j\" (days counted from 1):",
       "sourceScreenshot": "Screenshot 2026-11-22 062429.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "n = 5\nP = [0] * (n + 1)      # P[0] = 0\nfor k in 1 .. n - 1:\n    P[k] = P[k - 1] + a[k]   # a[k] is the sales of day k\ndef total(i, j):\n    return P[j] - P[i - 1]",
+      "promptAfterCode": "It gave the right answer for both samples: total(1, 3) and total(2, 4). Work each of the four queries below by hand. For each one, tick every statement that is true. At least one statement is true for every query."
     },
     {
       "id": "day3-recap-q2",
@@ -1088,21 +1090,6 @@ export const day3Data: DayData = {
       "sourceScreenshot": "Day-3.mp4 @ 00:28",
       "verification": "TRANSCRIBED",
       "feedback": "C Count the runs with at most 3 and subtract the runs with at most 2. Worked solution Every run with total exactly 3 is a run with at most 3 that is not a run with at most 2. So count both with the window and subtract. On [2, 1, 2, 1, 2]: at most 3 gives 9, at most 2 gives 5, and 9 - 5 = 4."
-    },
-    {
-      "id": "day3-test-2-q6",
-      "context": "test-2",
-      "questionNumber": 6,
-      "totalQuestions": 12,
-      "type": "single-choice",
-      "prompt": "A coconut farm records the nuts picked on 7 days, in hundreds: a = [3, 4, 1, 3, 4, 6, 2]. No number is negative. This window code finds the longest run of days with a total of at most 9: 1 = 0; s - 0; best = 0 for r in o .. n-l: After day 5 the window is days 3 to 5, with a total of 8. Now day 6 comes in. What happens?",
-      "options": [
-        "s = s + a[r] while s > 9: s = s - a[1l; 1= 1+1 best = max(best, r - 1 + 1)",
-        "Day 3 leaves. The window is days 4 to 6, with a total of 13."
-      ],
-      "sourceScreenshot": "Screenshot 2026-11-22 143613.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
     }
   ]
 };

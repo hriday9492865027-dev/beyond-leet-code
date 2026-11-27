@@ -32,6 +32,8 @@ export interface Question {
   totalQuestions: number;
   type: QuestionType;
   prompt: string;
+  code?: string;
+  promptAfterCode?: string;
   options?: string[];
   correctAnswer: string | null; // null = NEEDS_VERIFICATION
   feedback?: string;

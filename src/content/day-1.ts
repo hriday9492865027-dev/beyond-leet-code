@@ -37,8 +37,8 @@ export const day1Data: DayData = {
         {
           "heading": "Why this course",
           "lines": [
-            "and Al is not allowed. You must understand the question and choose the right method yourself.",
-            "That skill is what we build this week. You may use Al while you learn. In the two tests, please do not."
+            "and AI is not allowed. You must understand the question and choose the right method yourself.",
+            "That skill is what we build this week. You may use AI while you learn. In the two tests, please do not."
           ]
         },
         {
@@ -128,7 +128,7 @@ export const day1Data: DayData = {
             "If you finish the day's work in the session, there is nothing more to do that day. If you do not finish, complete",
             "it the same evening. Both are fine.",
             "LATL",
-            "First, ask Vidya, the Al assistant on every page. Vidya explains the idea and helps you with the step",
+            "First, ask Vidya, the AI assistant on every page. Vidya explains the idea and helps you with the step",
             "where you are stuck, Vidya will not give you the answer.",
             "your whiteboard.",
             "The two tests",
@@ -220,7 +220,7 @@ export const day1Data: DayData = {
           "lines": [
             "Day 1 . Two pointers - Lesson 2 of 7",
             "Read the limits, then use two fingers",
-            "Al can solve a coding question in a few seconds, but the interview asks you, not the Al. This course teaches",
+            "AI can solve a coding question in a few seconds, but the interview asks you, not the AI. This course teaches",
             "you to read a new question and say which method it needs, and why."
           ]
         },
@@ -901,15 +901,18 @@ export const day1Data: DayData = {
       "questionNumber": 6,
       "totalQuestions": 20,
       "type": "single-choice",
-      "prompt": "A tailor records the length in cm of each cloth piece in the order it was cut: n ≤ 100,000 pieces, each up to 10^9. A piece shorter than 10 cm is scrap. A classmate's solution removes the scrap in place, keeps the order of the others and returns the number left: W=O for r in 1 .. n-1: return w It returned the right count for both samples: [4, 12, 8, 15] (2 remain) and [3, 3, 2a] (1 remains). Which one input shows that the code is wrong? Work each input by hand and write what the code returns and what the true count is.",
+      "prompt": "A tailor records the length in cm of each cloth piece in the order it was cut: n ≤ 100,000 pieces, each up to 10^9. A piece shorter than 10 cm is scrap. A classmate's solution removes the scrap in place, keeps the order of the others and returns the number left:",
       "options": [
-        "if a[r] >= 10: []e = [m]e W=W+1",
         "a = [6, 14, 7, 18]",
-        "a = [5, 5, 5]"
+        "a = [5, 5, 5]",
+        "a = [25, 8, 31]",
+        "a = [2]"
       ],
       "sourceScreenshot": "Screenshot 2026-11-20 183830.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "w = 0\nfor r in 1 .. n-1:\n    if a[r] >= 10:\n        a[w] = a[r]\n        w = w + 1\nreturn w",
+      "promptAfterCode": "It returned the right count for both samples: [4, 12, 8, 15] (2 remain) and [3, 3, 20] (1 remains). Which one input shows that the code is wrong? Work each input by hand and write what the code returns and what the true count is."
     },
     {
       "id": "day1-exercises-q7",
@@ -933,10 +936,12 @@ export const day1Data: DayData = {
       "questionNumber": 8,
       "totalQuestions": 20,
       "type": "numeric",
-      "prompt": "A UPl statement lists the account balance after each payment, in thousands of rupees: a = [4, 2, 6, 6, 5, 9, 7, 10, 3, 12]. The code below keeps only the balances that set a new high. A balance is kept if it is strictly higher than the last balance kept. It works in place. W=0 for r in 0 .. n-1: if w == o or a[r] > a[w - 1]: []e = [m]e W=W+1",
+      "prompt": "A UPI statement lists the account balance after each payment, in thousands of rupees: a = [4, 2, 6, 6, 5, 9, 7, 10, 3, 12]. The code below keeps only the balances that set a new high. A balance is kept if it is strictly higher than the last balance kept. It works in place.",
       "sourceScreenshot": "Screenshot 2026-11-20 183917.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "w = 0\nfor r in 0 .. n-1:\n    if w == 0 or a[r] > a[w - 1]:\n        a[w] = a[r]\n        w = w + 1",
+      "promptAfterCode": "What is w when the loop ends? Track r, w and the last kept balance on your scratchpad."
     },
     {
       "id": "day1-exercises-q9",
@@ -972,10 +977,11 @@ export const day1Data: DayData = {
       "questionNumber": 11,
       "totalQuestions": 20,
       "type": "put-in-order",
-      "prompt": "A pharmacy's stock sheet lists counts in the order of delivery: a = [4, -1, 6, -2, -2, 3]. A negative count is a data-entry error. Arrange the lines so that the code does three things, It moves the valid counts (0 or more) to the front in place, in their original order. It sets every place after them to 0. It retumns how many valid counts there were. For the example, a must end as [4, 6, 3, 0, 0, 0] and the code must return 3. Trace it on your",
+      "prompt": "A pharmacy's stock sheet lists counts in the order of delivery: a = [4, -1, 6, -2, -2, 3]. A negative count is a data-entry error. Arrange the lines so that the code does three things. It moves the valid counts (0 or more) to the front in place, in their original order. It sets every place after them to 0. It returns how many valid counts there were.\nFor the example, a must end as [4, 6, 3, 0, 0, 0] and the code must return 3. Trace it on your scratchpad to confirm your order.",
       "sourceScreenshot": "Screenshot 2026-11-20 184058.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "(A) for k in w .. n-1:\n(B) w = 0\n(C) return w\n(D) for r in 0 .. n-1:\n(E)     a[k] = 0\n(F)     if a[r] >= 0:\n(G)         a[w] = a[r]"
     },
     {
       "id": "day1-exercises-q12",
@@ -1016,7 +1022,7 @@ export const day1Data: DayData = {
       "questionNumber": 15,
       "totalQuestions": 20,
       "type": "numeric",
-      "prompt": "Next stage. In the song question you counted sets of three below a limit: fix one item, then count the pairs after it with the block rule. A craft centre now has ribbon lengths in cm, sorted: a - [1, 3, 4, 6, 7, 9, 12]. How many sets of three different ribbons have a total strictly below 17 cm? Work it by hand. For each fixed ribbon, run the block rule on the ribbons after it: if the pair total is below the limit, add r - 1 and move the left finger right; otherwise move the right finger left. What is the total count?",
+      "prompt": "Next stage. In the song question you counted sets of three below a limit: fix one item, then count the pairs after it with the block rule. A craft centre now has ribbon lengths in cm, sorted: a = [1, 3, 4, 6, 7, 9, 12]. How many sets of three different ribbons have a total strictly below 17 cm? Work it by hand. For each fixed ribbon, run the block rule on the ribbons after it: if the pair total is below the limit, add r - 1 and move the left finger right; otherwise move the right finger left. What is the total count?",
       "sourceScreenshot": "Screenshot 2026-11-20 184525.png",
       "verification": "TRANSCRIBED",
       "correctAnswer": null
@@ -1038,10 +1044,11 @@ export const day1Data: DayData = {
       "questionNumber": 17,
       "totalQuestions": 20,
       "type": "unknown",
-      "prompt": "A jewellery shop lists its bead prices; n ≤ 3,000 and each price is up to 10^9. Can three different beads cost exactly T together? A classmate's solution is shown below. It answered correctly for both samples: [5, 6, 7] with T = 18 (yes) and [4, 7, 12, 20] with T = 100 (no). On [2, 3, 9] with T = 7 it answers yes, but the true answer is no, because it uses a bead twice. Select the line that lets a bead be used twice. Select the words that answer the question. Select a selected word again to undo it. eyos for i in o.. n-1 : Ir=0n-1 while I < r: s = all + a[l + a[r] if s = T: retum yes elif s < T: I = I + else:",
+      "prompt": "A jewellery shop lists its bead prices; n ≤ 3,000 and each price is up to 10^9. Can three different beads cost exactly T together? A classmate's solution is shown below. It answered correctly for both samples: [5, 6, 7] with T = 18 (yes) and [4, 7, 12, 20] with T = 100 (no). On [2, 3, 9] with T = 7 it answers yes, but the true answer is no, because it uses a bead twice. Select the line that lets a bead be used twice.",
       "sourceScreenshot": "Screenshot 2026-11-20 184712.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "sort a\nfor i in 0 .. n-1:\n    l, r = 0, n - 1\n    while l < r:\n        s = a[i] + a[l] + a[r]\n        if s == T: return yes\n        elif s < T: l = l + 1\n        else:       r = r - 1\nreturn no"
     },
     {
       "id": "day1-exercises-q18",
@@ -1049,7 +1056,7 @@ export const day1Data: DayData = {
       "questionNumber": 18,
       "totalQuestions": 20,
       "type": "unknown",
-      "prompt": "A courier company records parcel weights in the order they arrive, not sorted: n ≤ 10o,oo0 and each weight is up to 10^9. How many pairs of different parcels weigh at most T together? A solution found online: count = 0 1r=のn-1 while 1 < r: if a[1] + a[r] <= T: count = count + (r - 1) 1=1+1 else: print(count) It printed the right count for both samples: [1, 3, 4, 6] with T = 8 (4 pairs) and [2, 2, 7] with T = 9 (3 pairs). Work each of the four inputs below by hand. For each one, tick every statement that is true. At least one statement is true for every input. (q)",
+      "prompt": "A courier company records parcel weights in the order they arrive, not sorted: n ≤ 100,000 and each weight is up to 10^9. How many pairs of different parcels weigh at most T together? A solution found online: count = 0 1r=のn-1 while 1 < r: if a[1] + a[r] <= T: count = count + (r - 1) 1=1+1 else: print(count) It printed the right count for both samples: [1, 3, 4, 6] with T = 8 (4 pairs) and [2, 2, 7] with T = 9 (3 pairs). Work each of the four inputs below by hand. For each one, tick every statement that is true. At least one statement is true for every input. (q)",
       "sourceScreenshot": "Screenshot 2026-11-20 184752.png",
       "verification": "TRANSCRIBED",
       "correctAnswer": null
@@ -1089,10 +1096,12 @@ export const day1Data: DayData = {
       "questionNumber": 1,
       "totalQuestions": 12,
       "type": "numeric",
-      "prompt": "A kabaddi league lists the points of each match in a list a = [4, 12, 7, 15, 30, 9, 22, 11]. This cod keeps only the matches with at least 10 points, and moves them to the front of the same list: W=0 for r in o .. n-1: if a[r] >= 10: a[w] = a[r] W=W+1 When the loop ends, what number is stored in a[3]? Yourwholenumber 11 ZMathskeyboard",
+      "prompt": "A kabaddi league lists the points of each match in a list a = [4, 12, 7, 15, 30, 9, 22, 11]. This code keeps only the matches with at least 10 points, and moves them to the front of the same list:",
       "sourceScreenshot": "Screenshot 2026-11-19 135045.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "w = 0\nfor r in 0 .. n-1:\n    if a[r] >= 10:\n        a[w] = a[r]\n        w = w + 1",
+      "promptAfterCode": "When the loop ends, what number is stored in a[3]?"
     },
     {
       "id": "day1-test-1-q2",
@@ -1100,10 +1109,12 @@ export const day1Data: DayData = {
       "questionNumber": 2,
       "totalQuestions": 12,
       "type": "numeric",
-      "prompt": "A poultry farm writes down the change in its stock each day, negative on days when more went out than came in: a = [8, 2, 7, -4, 2, 4, 1, 3]. This code finds the smallest total over any 4 days in a row: [ele + [z]e + []e + [o]e = s best = s for r in 4 .. n-1: s = s + a[r] - a[r - 4] if s < best: best = s What is best when the loop ends?",
+      "prompt": "A poultry farm writes down the change in its stock each day, negative on days when more went out than came in: a = [8, 2, 7, -4, 2, 4, 1, 3]. This code finds the smallest total over any 4 days in a row:",
       "sourceScreenshot": "Screenshot 2026-11-19 135642.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "s = a[0] + a[1] + a[2] + a[3]\nbest = s\nfor r in 4 .. n-1:\n    s = s + a[r] - a[r - 4]\n    if s < best:\n        best = s",
+      "promptAfterCode": "What is best when the loop ends?"
     },
     {
       "id": "day1-test-1-q3",
@@ -1145,7 +1156,7 @@ export const day1Data: DayData = {
       "questionNumber": 5,
       "totalQuestions": 12,
       "type": "single-choice",
-      "prompt": "A uniform shop lists n = 1oo,oo0 prices in rupees, sorted from the lowest to the highest. A customer has a voucher worth exactly T rupees. Is there a pair of two different items that cost exactly T together? Use only a few extra variables. Example: prices 10, 20, 40, 60 and T = 50. Which plan fits?",
+      "prompt": "A uniform shop lists n = 100,000 prices in rupees, sorted from the lowest to the highest. A customer has a voucher worth exactly T rupees. Is there a pair of two different items that cost exactly T together? Use only a few extra variables. Example: prices 10, 20, 40, 60 and T = 50. Which plan fits?",
       "options": [
         "Put one place at the lowest price and one at the highest. If the total is too small, move the first place up. If it is too big, move the second place down.",
         "Add prices one after another from the left. If the total is too big, remove prices from the left. Stop if the total equals T.",
@@ -1162,17 +1173,18 @@ export const day1Data: DayData = {
       "questionNumber": 6,
       "totalQuestions": 12,
       "type": "single-choice",
-      "prompt": "A car wash counts the cars washed in each hour; no count is negative. This code is meant to find the longest run of hours in a row whose total is at most K: 1 = 0; s = o: best = 0 for r in e .. n-1: print(best) Which input proves it wrong? For each, work out what it prints and the true answer.",
+      "prompt": "A car wash counts the cars washed in each hour; no count is negative. This code is meant to find the longest run of hours in a row whose total is at most K:",
       "options": [
-        "s = s + a[r] best = max(best, r - 1 + 1) while s > K: s = ５ - a[l]: = 1+ 1",
-        "a = [2,1,2],K = 6",
-        "1l.K = 3",
-        "[1, 1, 5],K = 3",
-        "[6,1,1].,K = 3"
+        "a = [2, 1, 2], K = 6",
+        "a = [3, 3, 1, 1], K = 3",
+        "a = [1, 1, 5], K = 3",
+        "a = [6, 1, 1], K = 3"
       ],
       "sourceScreenshot": "Screenshot 2026-11-19 140034.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "l = 0; s = 0; best = 0\nfor r in 0 .. n-1:\n    s = s + a[r]\n    best = max(best, r - l + 1)\n    while s > K:\n        s = s - a[l]; l = l + 1\nprint(best)",
+      "promptAfterCode": "Which input proves it wrong? For each, work out what it prints and the true answer."
     },
     {
       "id": "day1-test-1-q7",
@@ -1180,7 +1192,7 @@ export const day1Data: DayData = {
       "questionNumber": 7,
       "totalQuestions": 12,
       "type": "single-choice",
-      "prompt": "A gas cylinder agency records the change in its cylinder stock each day: negative on a day when more went out than came in. There are n = 1oo,oo0 days. How many stretches of days in a row have a total of exactly K? Example: [-2, -1, 1, 3, 2] and K = 3 give 3 stretches. Which plan fits?",
+      "prompt": "A gas cylinder agency records the change in its cylinder stock each day: negative on a day when more went out than came in. There are n = 100,000 days. How many stretches of days in a row have a total of exactly K? Example: [-2, -1, 1, 3, 2] and K = 3 give 3 stretches. Which plan fits?",
       "options": [
         "Add days on the right. If the total is above K, remove days from the left. Count each time the total equals K.",
         "Write the total so far after each day. For each day, count how many earlier totals equal today's total minus K.",
@@ -1214,17 +1226,18 @@ export const day1Data: DayData = {
       "questionNumber": 9,
       "totalQuestions": 12,
       "type": "single-choice",
-      "prompt": "An aquarium lists the sizes of each group in a list a, sorted from the smallest to the largest. This code is meant to count the pairs of groups (i < j) with a total of at least T: count - 0 l,r=0,n-1 while l < r: print(count) Which input proves it wrong? For each, work out what it prints and the true answer.",
+      "prompt": "An aquarium lists the sizes of each group in a list a, sorted from the smallest to the largest. This code is meant to count the pairs of groups (i < j) with a total of at least T:",
       "options": [
-        "if a[1] + a[r] >= T: count = count + (r - 1) 1=1+1 else:",
-        "a = [1, 2, 10].T = 10",
-        "a = [1, 2, 3].T = 10",
-        "a = [3, 7],T = 10",
-        "a = [1, 9, 9].T = 10"
+        "a = [1, 2, 10], T = 10",
+        "a = [1, 2, 3], T = 10",
+        "a = [3, 7], T = 10",
+        "a = [1, 9, 9], T = 10"
       ],
       "sourceScreenshot": "Screenshot 2026-11-19 140136.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "count = 0\nl, r = 0, n - 1\nwhile l < r:\n    if a[l] + a[r] >= T:\n        count = count + (r - l)\n        l = l + 1\n    else:\n        r = r - 1\nprint(count)",
+      "promptAfterCode": "Which input proves it wrong? For each, work out what it prints and the true answer."
     },
     {
       "id": "day1-test-1-q10",
@@ -1232,17 +1245,18 @@ export const day1Data: DayData = {
       "questionNumber": 10,
       "totalQuestions": 12,
       "type": "single-choice",
-      "prompt": "A cobbler's shop records the change in its shoe stock each day (negative when more went out). This code is meant to find the longest stretch of days in a row with a total of exactly K. Days are numbered from O, and first[t] remembers the first day on which the total so far was t: first =- [0: 0] best, p = , 0 for i in 0 .. n-l: print(best) Which input proves it wrong? For each, work out what it prints and the true answer.",
+      "prompt": "A cobbler's shop records the change in its shoe stock each day (negative when more went out). This code is meant to find the longest stretch of days in a row with a total of exactly K. Days are numbered from 0, and first[t] remembers the first day on which the total so far was t:",
       "options": [
-        "p - p+ a[i] if p - K in first: best = max(best, i - first[p - K]) if p not in first: first[p] = i",
-        "a = [3, 1, 1, 1].K = 2",
-        "a = [5, -1, 1].K = 6",
-        "a = [2, 5, 1, 1, 1].K = 2",
-        "a = [4, -4, 6].K = 6"
+        "a = [3, 1, 1, 1], K = 2",
+        "a = [5, -1, 1], K = 6",
+        "a = [2, 5, 1, 1, 1], K = 2",
+        "a = [4, -4, 6], K = 6"
       ],
       "sourceScreenshot": "Screenshot 2026-11-19 140150.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "first = {0: 0}\nbest, p = 0, 0\nfor i in 0 .. n-1:\n    p = p + a[i]\n    if p - K in first:\n        best = max(best, i - first[p - K])\n    if p not in first:\n        first[p] = i\nprint(best)",
+      "promptAfterCode": "Which input proves it wrong? For each, work out what it prints and the true answer."
     },
     {
       "id": "day1-test-1-q11",
@@ -1267,10 +1281,11 @@ export const day1Data: DayData = {
       "questionNumber": 12,
       "totalQuestions": 12,
       "type": "numeric",
-      "prompt": "A handloom society has 4 bales to process, needing loads = [8, 5, 12, 4] units of work. A machine does x units in one hour, so a job needs (w + x - 1) // x whole hours. The owner has H = 7 hours. What does this code print? low, high = 1, 12 while low < high: mid = (low + high) // 2 hours = 0 for w in loads: hours = hours + (w + mid - 1) // mid if hours <= H: high - mid else: low = mid + 1",
+      "prompt": "A handloom society has 4 bales to process, needing loads = [8, 5, 12, 4] units of work. A machine does x units in one hour, so a job needs (w + x - 1) // x whole hours. The owner has H = 7 hours. What does this code print?",
       "sourceScreenshot": "Screenshot 2026-11-19 140410.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "low, high = 1, 12\nwhile low < high:\n    mid = (low + high) // 2\n    hours = 0\n    for w in loads:\n        hours = hours + (w + mid - 1) // mid\n    if hours <= H:\n        high = mid\n    else:\n        low = mid + 1\nprint(low)"
     }
   ]
 };

@@ -902,7 +902,7 @@ export const day2Data: DayData = {
       "questionNumber": 4,
       "totalQuestions": 20,
       "type": "single-choice",
-      "prompt": "A wedding kitchen counts the trays served in each hour, in order. There are n ≤ 10o,ooo hours, and each count is a whole number from 1 to 10^9. What is the fewest consecutive hours that together served at least S trays? Example: counts [1, 6, 1, 3, 3, 2] and S = 9. The hours 6, 1, 3 serve 10 trays, and no run of 2 hours reaches 9, so the answer is 3. A computer does about 10^9 simple steps in a second. Which plan is right?",
+      "prompt": "A wedding kitchen counts the trays served in each hour, in order. There are n ≤ 100,000 hours, and each count is a whole number from 1 to 10^9. What is the fewest consecutive hours that together served at least S trays? Example: counts [1, 6, 1, 3, 3, 2] and S = 9. The hours 6, 1, 3 serve 10 trays, and no run of 2 hours reaches 9, so the answer is 3. A computer does about 10^9 simple steps in a second. Which plan is right?",
       "options": [
         "Add hours on the right. While the total is at least S, record the length and drop hours from the left.",
         "Sort the counts from largest to smallest and add them until the total reaches S.",
@@ -930,10 +930,12 @@ export const day2Data: DayData = {
       "questionNumber": 6,
       "totalQuestions": 20,
       "type": "numeric",
-      "prompt": "A bank counter records the customers served in each hour: a = [4, 2, 5, 1, 3, 3, 2, 6]. Run the code for the longest run below by hand for K = 9. What does it print? best, total, 1 = 0, 0, for r in o .. n-1: total = total + a[r] while total > K: total = total - a[1] 1= 1+ 1 best = max(best, r - 1 + 1) print(best) Write one row for each r, with I, total and best.",
+      "prompt": "A bank counter records the customers served in each hour: a = [4, 2, 5, 1, 3, 3, 2, 6]. Run the code for the longest run below by hand for K = 9. What does it print?",
       "sourceScreenshot": "Screenshot (725).png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "best, total, l = 0, 0, 0\nfor r in 0 .. n-1:\n    total = total + a[r]\n    while total > K:\n        total = total - a[l]\n        l = l + 1\n    best = max(best, r - l + 1)\nprint(best)",
+      "promptAfterCode": "Write one row for each r, with l, total and best."
     },
     {
       "id": "day2-exercises-q7",
@@ -969,10 +971,12 @@ export const day2Data: DayData = {
       "questionNumber": 9,
       "totalQuestions": 20,
       "type": "numeric",
-      "prompt": "A vegetable market records the kilograms of tomatoes sold in each hour: a - [2, 5, 1, 3, 4, 2, 6]. Run the code for the shortest run by hand for S = 11. What does it print? best, total, 1 = n + 1, 9, 0 for r in o .. n-1: total = total + a[r] while total >= S: best = min(best, r - 1 + 1) total = total - a[1] 1=1+1 print(best)",
+      "prompt": "A vegetable market records the kilograms of tomatoes sold in each hour: a = [2, 5, 1, 3, 4, 2, 6]. Run the code for the shortest run by hand for S = 11. What does it print?",
       "sourceScreenshot": "Screenshot (729).png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "best, total, l = n + 1, 0, 0\nfor r in 0 .. n-1:\n    total = total + a[r]\n    while total >= S:\n        best = min(best, r - l + 1)\n        total = total - a[l]\n        l = l + 1\nprint(best)",
+      "promptAfterCode": "Write the lengths measured at each r on your scratchpad."
     },
     {
       "id": "day2-exercises-q10",
@@ -997,7 +1001,7 @@ export const day2Data: DayData = {
       "questionNumber": 11,
       "totalQuestions": 20,
       "type": "match",
-      "prompt": "Next stage. In the cycle-stand question you slid a window of k hours along a list. A hospital's night roster is a ring: after the last hour of the day comes the first hour of the next day. The nurse-calls in each of n ≤ 100,o0o hours are in a list, and the ring makes a stretch of k hours possible across the end. Find the largest total of k hours in a row on the ring. (k ≤ n.) Example: [8, 7, 1, 2, 9] and k = 3. The stretch 9, 8, 7 wraps round the end and totals 24. Four plans are on the left. Match each plan with what happens when you use it. The right side has five outcomes, so one of them fits no plan. Choose from (1) Right the biggest window is 9 + 8 + 7 = 24, which wraps round the end. (2) Wrong answer 19: one copied item too few, so the last wrapped window is missing. (4) Too slow: with n = 100,000 and k = 50,000 that is 5,000,000,000 additions, about 50 seconds. (5) Wrong answer 25: it adds the biggest k items of the ring, which need not be in a row. (A) No match Slide a window of k hours along the list as it is, and keep the highest total.",
+      "prompt": "Next stage. In the cycle-stand question you slid a window of k hours along a list. A hospital's night roster is a ring: after the last hour of the day comes the first hour of the next day. The nurse-calls in each of n ≤ 100,000 hours are in a list, and the ring makes a stretch of k hours possible across the end. Find the largest total of k hours in a row on the ring. (k ≤ n.) Example: [8, 7, 1, 2, 9] and k = 3. The stretch 9, 8, 7 wraps round the end and totals 24. Four plans are on the left. Match each plan with what happens when you use it. The right side has five outcomes, so one of them fits no plan. Choose from (1) Right the biggest window is 9 + 8 + 7 = 24, which wraps round the end. (2) Wrong answer 19: one copied item too few, so the last wrapped window is missing. (4) Too slow: with n = 100,000 and k = 50,000 that is 5,000,000,000 additions, about 50 seconds. (5) Wrong answer 25: it adds the biggest k items of the ring, which need not be in a row. (A) No match Slide a window of k hours along the list as it is, and keep the highest total.",
       "sourceScreenshot": "Screenshot (731).png",
       "verification": "TRANSCRIBED",
       "correctAnswer": null
@@ -1047,7 +1051,7 @@ export const day2Data: DayData = {
       "questionNumber": 15,
       "totalQuestions": 20,
       "type": "match",
-      "prompt": "Next stage. In the market question you printed the length of the shortest run with total at least S. An internet cafe now logs the minutes used in each of its n ≤ 10o,o0o hours (each at least 1) and wants where that shortest run starts: print the position of its first hour, counting from o. If two runs are equally short, print the earlier one. Example: [5, 4, 5, 6, 2, 1, 6, 4] and S = 13. The shortest run has length 3, and the first such run is 5, 4, 5 at position 0. Four rules for setting start are on the left. Match each rule with what it prints on the example. The right side has five outcomes, so one of them fits no rule. Choose from (1) Prints 1: by then 1 has moved one past the first hour of the run. (2) Prints 4: it keeps the latest valid window, not the shortest one. (3) Prints 0, the first of the shortest runs (5, 4, 5),. This is right. (4) Prints 2: with <= a later run of the same length replaces the earlier one. (5) Prints 3: it prints the length of the shortest run, not where it starts. (A) Inside the while, before dropping a[1j: if r - 1 + 1 < best, set best = r - 1 + No match",
+      "prompt": "Next stage. In the market question you printed the length of the shortest run with total at least S. An internet cafe now logs the minutes used in each of its n ≤ 100,000 hours (each at least 1) and wants where that shortest run starts: print the position of its first hour, counting from o. If two runs are equally short, print the earlier one. Example: [5, 4, 5, 6, 2, 1, 6, 4] and S = 13. The shortest run has length 3, and the first such run is 5, 4, 5 at position 0. Four rules for setting start are on the left. Match each rule with what it prints on the example. The right side has five outcomes, so one of them fits no rule. Choose from (1) Prints 1: by then 1 has moved one past the first hour of the run. (2) Prints 4: it keeps the latest valid window, not the shortest one. (3) Prints 0, the first of the shortest runs (5, 4, 5),. This is right. (4) Prints 2: with <= a later run of the same length replaces the earlier one. (5) Prints 3: it prints the length of the shortest run, not where it starts. (A) Inside the while, before dropping a[1j: if r - 1 + 1 < best, set best = r - 1 + No match",
       "sourceScreenshot": "Screenshot (735).png",
       "verification": "TRANSCRIBED",
       "correctAnswer": null
@@ -1073,10 +1077,19 @@ export const day2Data: DayData = {
       "questionNumber": 17,
       "totalQuestions": 20,
       "type": "unknown",
-      "prompt": "A student asks an Al model: \"How many runs of consecutive minutes at a metro turnstile have a total of exactly K entries? Every minute has at least 1 entry.\" The Al answers with this code and says: \"The window never holds more than K, so every run it counts totals exactly K. I tested it on both samples and they pass.\" count, total, 1 = 0, 9, 0 for r in o .. n-l: total = total + a[r] while total > K: total = total - a[1] 1=1+1 count = count + (r - 1 + 1) print(count) The samples are [5, 5, 5] with K = 5 (answer 3] and [3, 4] with K = 3 (answer 1). Audit the answer. Choose every statement about it that is true. It counts the runs with total at most K, not exactly K. On [3, 1, 1, 1] with K = 5 it prints 9; the answer is 1.",
+      "prompt": "A student asks an AI model: \"How many runs of consecutive minutes at a metro turnstile have a total of exactly K entries? Every minute has at least 1 entry.\" The AI answers with this code and says: \"The window never holds more than K, so every run it counts totals exactly K. I tested it on both samples and they pass.\"",
       "sourceScreenshot": "Screenshot (737).png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "verification": "VERIFIED",
+      "correctAnswer": null,
+      "code": "count, total, l = 0, 0, 0\nfor r in 0 .. n-1:\n    total = total + a[r]\n    while total > K:\n        total = total - a[l]\n        l = l + 1\n    count = count + (r - l + 1)\nprint(count)",
+      "promptAfterCode": "The samples are [5, 5, 5] with K = 5 (answer 3) and [3, 4] with K = 3 (answer 1). Audit the answer. Choose every statement about it that is true.",
+      "options": [
+        "It counts the runs with total at most K, not exactly K. On [3, 1, 1, 1] with K = 5 it prints 9; the answer is 1.",
+        "The length should be r - l, not r - l + 1.",
+        "The while should use total >= K.",
+        "Nothing is wrong: both samples pass.",
+        "Both samples pass because every run it counts there is one value, so \"at most K\" and \"exactly K\" give the same count."
+      ]
     },
     {
       "id": "day2-exercises-q18",
@@ -1084,7 +1097,7 @@ export const day2Data: DayData = {
       "questionNumber": 18,
       "totalQuestions": 20,
       "type": "single-choice",
-      "prompt": "A fish market logs the type of fish in each of its n ≤ 10o,000 sales, as a code up to 10^9. How many runs of consecutive sales contain exactly K different types? A dlassmate's solution: freq = empty map count, 1 = 0, 0 for r in o .. n-l: print(count) It prints the right answer for both samples: [6, 6, 6, 9] with K = 1 (answer 7] and [3, 3] with K = 1 (answer 3). Which one input shows that the code is wrong? Work each input by hand and write what the code prints and what the true count is.",
+      "prompt": "A fish market logs the type of fish in each of its n ≤ 100,000 sales, as a code up to 10^9. How many runs of consecutive sales contain exactly K different types? A dlassmate's solution: freq = empty map count, 1 = 0, 0 for r in o .. n-l: print(count) It prints the right answer for both samples: [6, 6, 6, 9] with K = 1 (answer 7] and [3, 3] with K = 1 (answer 3). Which one input shows that the code is wrong? Work each input by hand and write what the code prints and what the true count is.",
       "options": [
         "# type -> count in the window",
         "freq[b[r]] = freq[b[r]] + 1 # a missing key counts as 0 while size(freq) > K: freq[b[]]] = freq[b[]]] - 1 if freq[b[1]] == o: remove b[1] from freq 1=1+1 if size(freq) == K: count = count + (r - 1 + 1)"
@@ -1099,7 +1112,7 @@ export const day2Data: DayData = {
       "questionNumber": 19,
       "totalQuestions": 20,
       "type": "single-choice",
-      "prompt": "Next stage. In the petrol-pump question you counted runs by a total. A spice market now logs the spice code of each of its n ≤ 100,o00 sales (codes up to 10^9). A window keeps a map of code -+ count and drops days from the left while the number of different codes is more than K. How many runs of consecutive sales have at most K different spices? Example: [1, 2, 1, 3, 3] with K = 2 gives 11 runs. After the drops, which line adds the right number?",
+      "prompt": "Next stage. In the petrol-pump question you counted runs by a total. A spice market now logs the spice code of each of its n ≤ 100,000 sales (codes up to 10^9). A window keeps a map of code -+ count and drops days from the left while the number of different codes is more than K. How many runs of consecutive sales have at most K different spices? Example: [1, 2, 1, 3, 3] with K = 2 gives 11 runs. After the drops, which line adds the right number?",
       "options": [
         "count = count + 1",
         "count - count + size(freq)",
@@ -1116,7 +1129,7 @@ export const day2Data: DayData = {
       "questionNumber": 20,
       "totalQuestions": 20,
       "type": "single-choice",
-      "prompt": "An electricity board records the units used in each hour, in order: n ≤ 10o,ooo hours, each a whole number from 0 to 10^9. It asks q ≤ 20 questions. Each question gives a limit K and asks for the longest run of consecutive hours with total at most K.",
+      "prompt": "An electricity board records the units used in each hour, in order: n ≤ 100,000 hours, each a whole number from 0 to 10^9. It asks q ≤ 20 questions. Each question gives a limit K and asks for the longest run of consecutive hours with total at most K.",
       "sourceScreenshot": "Screenshot (741).png",
       "verification": "TRANSCRIBED",
       "correctAnswer": null
