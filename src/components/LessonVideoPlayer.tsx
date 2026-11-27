@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { CheckCircle2, Film } from "lucide-react";
 import { VideoEmbed } from "@/content/types";
 import { useProgress } from "./ProgressContext";
+import { LoadingSpinner } from "./LoadingSpinner";
 
 interface LessonVideoPlayerProps {
   videos: VideoEmbed[];
@@ -13,8 +14,15 @@ interface LessonVideoPlayerProps {
 export function LessonVideoPlayer({ videos, lessonTitle }: LessonVideoPlayerProps) {
   const { state, markVideoWatched } = useProgress();
   const [errorFiles, setErrorFiles] = useState<Record<string, boolean>>({});
+  const [bufferingFiles, setBufferingFiles] = useState<Record<string, boolean>>({});
 
   if (!videos || videos.length === 0) return null;
+
+  const setBuffering = (file: string, isBuffering: boolean) => {
+    setBufferingFiles((prev) =>
+      prev[file] === isBuffering ? prev : { ...prev, [file]: isBuffering }
+    );
+  };
 
   return (
     <section aria-label="Lesson videos" className="space-y-6">
@@ -22,6 +30,7 @@ export function LessonVideoPlayer({ videos, lessonTitle }: LessonVideoPlayerProp
         const src = `/media/lesson-videos/${encodeURIComponent(v.file)}`;
         const isWatched = !!state.videosWatched[v.file];
         const hasError = !!errorFiles[v.file];
+        const isBuffering = !!bufferingFiles[v.file];
 
         return (
           <div
@@ -44,16 +53,27 @@ export function LessonVideoPlayer({ videos, lessonTitle }: LessonVideoPlayerProp
             </div>
 
             {!hasError ? (
-              <div className="bg-black">
+              <div className="relative bg-black">
+                {isBuffering && (
+                  <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black/55">
+                    <LoadingSpinner label="Loading video..." size="md" />
+                  </div>
+                )}
                 <video
                   controls
                   preload="metadata"
                   playsInline
                   className="aspect-video w-full"
+                  onLoadStart={() => setBuffering(v.file, true)}
+                  onWaiting={() => setBuffering(v.file, true)}
+                  onLoadedData={() => setBuffering(v.file, false)}
+                  onCanPlay={() => setBuffering(v.file, false)}
+                  onPlaying={() => setBuffering(v.file, false)}
                   onEnded={() => markVideoWatched(v.file)}
-                  onError={() =>
-                    setErrorFiles((prev) => ({ ...prev, [v.file]: true }))
-                  }
+                  onError={() => {
+                    setBuffering(v.file, false);
+                    setErrorFiles((prev) => ({ ...prev, [v.file]: true }));
+                  }}
                 >
                   <source src={src} type="video/mp4" />
                   Your browser does not support HTML5 video playback.
