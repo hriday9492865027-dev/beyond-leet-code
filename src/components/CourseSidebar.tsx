@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   BookOpen,
   CheckCircle2,
@@ -79,17 +80,26 @@ export function CourseSidebar({ days, activeDay, activePageSlug }: CourseSidebar
           </Link>
         </div>
 
-        <div className="mt-3">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
-            Beyond LeetCode
-          </p>
-          <h2 className="mt-0.5 text-sm font-semibold text-white">
-            Day {activeDay.dayNumber} — {activeDay.title}
-          </h2>
-          <p className="mt-1 text-xs text-gray-400" aria-live="polite">
-            {activeDay.pages.length} pages · {completedCount} of {requiredPages.length} core done
-          </p>
+        <div className="mt-3 flex items-center gap-2.5">
+          <Image
+            src="/logo.png"
+            alt="Beyond LeetCode logo"
+            width={32}
+            height={32}
+            className="h-8 w-8 shrink-0 rounded-lg object-contain"
+          />
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+              Beyond LeetCode
+            </p>
+            <h2 className="mt-0.5 text-sm font-semibold text-white truncate">
+              Day {activeDay.dayNumber} — {activeDay.title}
+            </h2>
+          </div>
         </div>
+        <p className="mt-1.5 text-xs text-gray-400" aria-live="polite">
+          {activeDay.pages.length} pages · {completedCount} of {requiredPages.length} core done
+        </p>
 
         {/* Day switcher pills */}
         <nav aria-label="Switch workshop day" className="mt-3 grid grid-cols-4 gap-1.5">

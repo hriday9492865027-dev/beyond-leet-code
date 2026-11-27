@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, BookOpen, CheckCircle2, PlayCircle, Sparkles } from "lucide-react";
 import { getAllDays } from "@/lib/content-validation";
 
@@ -11,9 +12,13 @@ export default function LandingPage() {
       <header className="border-b border-[#252b36] bg-[#13161c]/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 font-bold text-white text-sm">
-              BL
-            </div>
+            <Image
+              src="/logo.png"
+              alt="Beyond LeetCode logo"
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-lg object-contain"
+            />
             <span className="font-semibold text-white tracking-tight">
               Beyond LeetCode
             </span>
