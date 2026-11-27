@@ -266,6 +266,69 @@ export const day3Data: DayData = {
             "O) Class can see"
           ]
         }
+      ],
+      "tables": [
+        {
+          "title": "The same steps, to read at your own speed:",
+          "headers": [
+            "Day",
+            "Money left",
+            "Total so far",
+            "Look for (total - 3)",
+            "Seen before",
+            "Answer so far"
+          ],
+          "rows": [
+            [
+              "1",
+              "3",
+              "3",
+              "0",
+              "1 time",
+              "1"
+            ],
+            [
+              "2",
+              "-1",
+              "2",
+              "-1",
+              "0",
+              "1"
+            ],
+            [
+              "3",
+              "2",
+              "4",
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "4",
+              "-2",
+              "2",
+              "-1",
+              "0",
+              "1"
+            ],
+            [
+              "5",
+              "3",
+              "5",
+              "2",
+              "2 times",
+              "3"
+            ],
+            [
+              "6",
+              "1",
+              "6",
+              "3",
+              "1 time",
+              "4"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -428,6 +491,90 @@ export const day3Data: DayData = {
             "Open",
             "O, Class can see",
             "New"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "title": "A yoga class meets every morning. For 9 days, 1 means you came and 0 means you missed.",
+          "headers": [
+            "Day",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "rows": [
+            [
+              "Came?",
+              "1",
+              "0",
+              "0",
+              "1",
+              "1",
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          ]
+        },
+        {
+          "title": "The same steps, to read at your own speed:",
+          "headers": [
+            "Day",
+            "Came?",
+            "Total so far",
+            "First day of this total",
+            "Run length",
+            "Best so far"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "1",
+              "not yet: write day 1",
+              "",
+              "0"
+            ],
+            [
+              "2",
+              "0",
+              "0",
+              "day 0",
+              "2",
+              "2"
+            ],
+            [
+              "3",
+              "0",
+              "-1",
+              "not yet: write day 3",
+              "",
+              "2"
+            ],
+            [
+              "4",
+              "1",
+              "0",
+              "day 0",
+              "4",
+              "4"
+            ],
+            [
+              "5",
+              "1",
+              "1",
+              "day 1",
+              "4",
+              "4"
+            ]
           ]
         }
       ]
@@ -717,6 +864,81 @@ export const day3Data: DayData = {
             "Look for 15."
           ]
         }
+      ],
+      "tables": [
+        {
+          "title": "The same steps, to read at your own speed:",
+          "headers": [
+            "Question",
+            "Pair or run?",
+            "Sorted? Minus numbers?",
+            "Method",
+            "Answer"
+          ],
+          "rows": [
+            [
+              "A. Pairs with total 9",
+              "Pair",
+              "Sort the list: 1, 2, 3, 4, 5, 7, 8, 9",
+              "Two fingers",
+              "3 pairs: 4+5, 2+7, 1+8"
+            ],
+            [
+              "B. Longest run, at most 10",
+              "Run",
+              "No minus numbers",
+              "Sliding window",
+              "3 days"
+            ],
+            [
+              "C. Runs with total exactly 9",
+              "Run",
+              "An exact total, to count",
+              "Running totals",
+              "2 runs: day 3, days 4 to 6"
+            ]
+          ]
+        },
+        {
+          "title": "Here is today's method set against the earlier methods, on the flower seller's row.",
+          "headers": [
+            "Method",
+            "Day",
+            "The flower seller's question",
+            "Answer",
+            "It fails when"
+          ],
+          "rows": [
+            [
+              "Brute force",
+              "any day",
+              "any of A, B or C, one pair or run at a time",
+              "3, 3 and 2, the same answers",
+              "The list is long: 1,00,000 numbers need about 500 crore runs"
+            ],
+            [
+              "Two pointers",
+              "Day 1",
+              "A: pairs with total 9",
+              "3 pairs",
+              "You need a run, not a pair"
+            ],
+            [
+              "Sliding window (grow and drop)",
+              "Day 2",
+              "B: longest run, at most 10",
+              "3 days",
+              "A number is minus (the fixed-size window still works)"
+            ],
+            [
+              "Prefix sums with a hash map",
+              "Day 3",
+              "C: runs with total exactly 9",
+              "2 runs, and 3 runs when day 8 is -2",
+              "The question is not about the total of a run"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -768,11 +990,11 @@ export const day3Data: DayData = {
       "context": "exercises",
       "questionNumber": 1,
       "totalQuestions": 20,
-      "type": "match",
-      "prompt": "A land records office keeps n ≤ 200,000 survey numbers in a sorted list, smallest first. Each is a whole number up to 10^9, and the list never changes. Clerks send q ≤ 100,000 questions. Each question gives a number X and asks for the position (counting from 0) of the first survey number that is at least X, or n if there is none. Example: [12, 18, 25, 31, 44, 50, 67] and X = 30 gives position 3 (the number 31).",
-      "sourceScreenshot": "Screenshot 2026-11-22 075445.png",
-      "verification": "TRANSCRIBED",
-      "correctAnswer": null
+      "type": "numeric",
+      "prompt": "A barber shop counts its customers each day for 8 days: a = [4, 7, 3, 6, 2, 8, 5, 1] (days 1 to 8).\nMake a list P of running totals (also called prefix sums) on your scratchpad. Its first number is 0, and each next number adds one more day.\nFind the number of customers from day 3 to day 7, both included. Use one subtraction of two numbers from P.",
+      "correctAnswer": null,
+      "sourceScreenshot": "Screenshot 2026-11-22 061101.png",
+      "verification": "VERIFIED"
     },
     {
       "id": "day3-exercises-q2",
@@ -1044,6 +1266,24 @@ export const day3Data: DayData = {
       "correctAnswer": null,
       "code": "n = 5\nP = [0] * (n + 1)      # P[0] = 0\nfor k in 1 .. n - 1:\n    P[k] = P[k - 1] + a[k]   # a[k] is the sales of day k\ndef total(i, j):\n    return P[j] - P[i - 1]",
       "promptAfterCode": "It gave the right answer for both samples: total(1, 3) and total(2, 4). Work each of the four queries below by hand. For each one, tick every statement that is true. At least one statement is true for every query."
+    },
+    {
+      "id": "day3-recap-q1",
+      "context": "recap",
+      "questionNumber": 1,
+      "totalQuestions": 4,
+      "type": "single-choice",
+      "prompt": "Yesterday the window held 3 days. Today a polling station counts voters in groups of k = 4 hours. a = [5, 9, 4, 7, 3, 8, 6]. The first total is 25. Which line moves the window at r = 4?",
+      "options": [
+        "total = total + a[r] - a[r - k + 1]",
+        "total = total + a[r] - a[r - k - 1]",
+        "Add the 4 hours again for every start.",
+        "total = total + a[r] - a[r - k]"
+      ],
+      "correctAnswer": "total = total + a[r] - a[r - k]",
+      "feedback": "When hour r = 4 comes in, hours 1 to 4 are the window, so hour 0 goes out: a[r - k] = a[0]. The new total is 25 + 3 - 5 = 23. The line is total = total + a[r] - a[r - k].",
+      "sourceScreenshot": "Day-3.mp4 @ 00:11 & 00:32",
+      "verification": "VERIFIED"
     },
     {
       "id": "day3-recap-q2",

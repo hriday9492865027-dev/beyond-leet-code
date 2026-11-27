@@ -197,6 +197,70 @@ export const day1Data: DayData = {
             "Welcome to Beyond LeetCode. Read this page once. It tells you what you will learn this week and how each"
           ]
         }
+      ],
+      "tables": [
+        {
+          "title": "A college canteen writes down its sales for 8 days, in hundreds of rupees:",
+          "headers": [
+            "Day",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "rows": [
+            [
+              "Sales",
+              "12",
+              "7",
+              "15",
+              "4",
+              "9",
+              "11",
+              "6",
+              "13"
+            ]
+          ]
+        },
+        {
+          "title": "Here are four questions about this one list. They look alike. Each one needs a different method.",
+          "headers": [
+            "Question",
+            "You learn it on",
+            "The question",
+            "The method"
+          ],
+          "rows": [
+            [
+              "1",
+              "Day 1",
+              "Which two days together made exactly ₹2,000? (There is more than one pair.)",
+              "Two pointers"
+            ],
+            [
+              "2",
+              "Day 2",
+              "What is the longest run of days with total sales under ₹4,000?",
+              "Sliding window"
+            ],
+            [
+              "3",
+              "Day 3",
+              "Some days have refunds. How many runs of days add up to exactly ₹1,200?",
+              "Running totals"
+            ],
+            [
+              "4",
+              "Day 4",
+              "The cash goes to the bank in at most 3 trips. What is the least cash the heaviest trip must carry?",
+              "Binary search on the answer"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -393,6 +457,48 @@ export const day1Data: DayData = {
             "only one number?"
           ]
         }
+      ],
+      "tables": [
+        {
+          "title": "The same steps, to read at your own speed:",
+          "headers": [
+            "Left",
+            "Right",
+            "Total",
+            "Compared with 1,150",
+            "So"
+          ],
+          "rows": [
+            [
+              "150",
+              "900",
+              "1,050",
+              "Too small",
+              "Cross out 150, move the left finger"
+            ],
+            [
+              "200",
+              "900",
+              "1,100",
+              "Too small",
+              "Cross out 200, move the left finger"
+            ],
+            [
+              "350",
+              "900",
+              "1,250",
+              "Too big",
+              "Cross out 900, move the right finger"
+            ],
+            [
+              "350",
+              "800",
+              "1,150",
+              "Equal",
+              "Gifts of ₹350 and ₹800"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -586,6 +692,61 @@ export const day1Data: DayData = {
             "Open *"
           ]
         }
+      ],
+      "tables": [
+        {
+          "title": "The same steps, to read at your own speed:",
+          "headers": [
+            "Left",
+            "Right",
+            "Total",
+            "At most 60?",
+            "Add",
+            "Count so far"
+          ],
+          "rows": [
+            [
+              "10",
+              "50",
+              "60",
+              "Yes",
+              "5",
+              "5"
+            ],
+            [
+              "20",
+              "50",
+              "70",
+              "No",
+              "0",
+              "5"
+            ],
+            [
+              "20 (ride 2)",
+              "40",
+              "60",
+              "Yes",
+              "3",
+              "8"
+            ],
+            [
+              "20 (ride 3)",
+              "40",
+              "60",
+              "Yes",
+              "2",
+              "10"
+            ],
+            [
+              "30",
+              "40",
+              "70",
+              "No",
+              "0",
+              "10"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -777,6 +938,69 @@ export const day1Data: DayData = {
             "hold the last kept size, it holds an old number. The last kept size is sizes[write - 1]. On the list 1, 2.",
             "2, 3, the wrong code prints 1, 3 and loses the 2.",
             "Question Choose one answer"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "title": "The same steps, to read at your own speed. First, three groups for 34 chairs:",
+          "headers": [
+            "Fixed",
+            "Left",
+            "Right",
+            "Pair total",
+            "Pair needed",
+            "So"
+          ],
+          "rows": [
+            [
+              "6",
+              "8",
+              "19",
+              "27",
+              "28",
+              "Too small, move left"
+            ],
+            [
+              "6",
+              "11",
+              "19",
+              "30",
+              "28",
+              "Too big, move right"
+            ],
+            [
+              "6",
+              "11",
+              "15",
+              "26",
+              "28",
+              "Too small, move left"
+            ],
+            [
+              "6",
+              "14",
+              "15",
+              "29",
+              "28",
+              "Too big, move right, fingers meet"
+            ],
+            [
+              "8",
+              "11",
+              "19",
+              "30",
+              "26",
+              "Too big, move right"
+            ],
+            [
+              "8",
+              "11",
+              "15",
+              "26",
+              "26",
+              "8 + 11 + 15 = 34"
+            ]
           ]
         }
       ]

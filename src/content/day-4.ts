@@ -272,6 +272,53 @@ export const day4Data: DayData = {
             "Next The smallest number that works →"
           ]
         }
+      ],
+      "tables": [
+        {
+          "title": "The same steps, to read at your own speed:",
+          "headers": [
+            "Low",
+            "High",
+            "Middle hour",
+            "Reading",
+            "At least 30?",
+            "So"
+          ],
+          "rows": [
+            [
+              "0",
+              "12",
+              "6",
+              "25",
+              "No",
+              "answer is after hour 6: low = 7"
+            ],
+            [
+              "7",
+              "12",
+              "9",
+              "30",
+              "Yes",
+              "answer is hour 9 or earlier: high = 9"
+            ],
+            [
+              "7",
+              "9",
+              "8",
+              "28",
+              "No",
+              "answer is after hour 8: low = 9"
+            ],
+            [
+              "9",
+              "9",
+              "",
+              "",
+              "",
+              "hour 9"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -481,6 +528,69 @@ export const day4Data: DayData = {
             "high 30",
             "1:42/1:422x",
             "Watched 102 seconds"
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "title": "The same steps, to read at your own speed:",
+          "headers": [
+            "Low",
+            "High",
+            "We test",
+            "3 evenings enough?",
+            "So"
+          ],
+          "rows": [
+            [
+              "15",
+              "77",
+              "46",
+              "Yes: 12+7+15+4, 9+11+6+13",
+              "answer is 46 or less"
+            ],
+            [
+              "15",
+              "46",
+              "30",
+              "Yes: 12+7, 15+4+9, 11+6+13",
+              "answer is 30 or less"
+            ],
+            [
+              "15",
+              "30",
+              "22",
+              "No: it needs 4 evenings",
+              "answer is more than 22"
+            ],
+            [
+              "23",
+              "30",
+              "26",
+              "No",
+              "answer is more than 26"
+            ],
+            [
+              "27",
+              "30",
+              "28",
+              "No",
+              "answer is more than 28"
+            ],
+            [
+              "29",
+              "30",
+              "29",
+              "No",
+              "answer is more than 29"
+            ],
+            [
+              "30",
+              "30",
+              "",
+              "",
+              "30 pages"
+            ]
           ]
         }
       ]
@@ -712,6 +822,77 @@ export const day4Data: DayData = {
             "Watched 101 seconds",
             "That gives 9 pieces.",
             "Yes."
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "title": "The same steps, to read at your own speed:",
+          "headers": [
+            "Low",
+            "High",
+            "We test",
+            "Pieces in all",
+            "9 pieces?",
+            "So"
+          ],
+          "rows": [
+            [
+              "1",
+              "54",
+              "28",
+              "4",
+              "No",
+              "answer is below 28: high = 27"
+            ],
+            [
+              "1",
+              "27",
+              "14",
+              "12",
+              "Yes",
+              "answer is 14 or more: low = 14"
+            ],
+            [
+              "14",
+              "27",
+              "21",
+              "8",
+              "No",
+              "high = 20"
+            ],
+            [
+              "14",
+              "20",
+              "17",
+              "9",
+              "Yes",
+              "low = 17"
+            ],
+            [
+              "17",
+              "20",
+              "19",
+              "8",
+              "No",
+              "high = 18"
+            ],
+            [
+              "17",
+              "18",
+              "18",
+              "9",
+              "Yes",
+              "low = 18"
+            ],
+            [
+              "18",
+              "18",
+              "",
+              "",
+              "",
+              "18 cm"
+            ]
           ]
         }
       ]
@@ -1034,6 +1215,17 @@ export const day4Data: DayData = {
   ],
   "questions": [
     {
+      "id": "day4-exercises-q1",
+      "context": "exercises",
+      "questionNumber": 1,
+      "totalQuestions": 20,
+      "type": "match",
+      "prompt": "A land records office keeps n ≤ 200,000 survey numbers in a sorted list, smallest first. Each is a whole number up to 10^9, and the list never changes. Clerks send q ≤ 100,000 questions. Each question gives a number X and asks for the position (counting from 0) of the first survey number that is at least X, or n if there is none.\nExample: [12, 18, 25, 31, 44, 50, 67] and X = 30 gives position 3 (the number 31).\nA computer does about 10^8 simple steps in a second. Write the steps for each plan on your scratchpad first. Four plans are on the left. Match each plan with what happens when you use it. The right side has five outcomes, so one of them fits no plan.\n\nChoose from:\n(1) Wrong answer 2: it stops at the last number below X, which is 25.\n(2) Right: about 18 looks for each question, so about 1,800,000 steps in all.\n(3) Too slow: 100,000 questions × 200,000 numbers is 20,000,000,000 steps, about 200 seconds.\n(4) Says nothing: on the example the fingers start on 12 and 67 (sum 79), and X is one number, not a sum.\n(5) Wrong answer 1: the running totals are 12, 30, 55, ... and the first total at least 30 is at position 1.",
+      "correctAnswer": null,
+      "sourceScreenshot": "Screenshot 2026-11-22 075445.png",
+      "verification": "VERIFIED"
+    },
+    {
       "id": "day4-exercises-q2",
       "context": "exercises",
       "questionNumber": 2,
@@ -1140,6 +1332,23 @@ export const day4Data: DayData = {
       "correctAnswer": null
     },
     {
+      "id": "day4-exercises-q10",
+      "context": "exercises",
+      "questionNumber": 10,
+      "totalQuestions": 20,
+      "type": "single-choice",
+      "prompt": "A cold storage room holds n ≤ 100,000 boxes in a fixed order. Box i weighs w_i kg (up to 10^9). A lorry carries a block of boxes that sit next to each other, with total weight at most C. The boxes cannot be moved, split or reordered. The owner has D lorry trips. What is the smallest C that carries all the boxes in D trips?\nExample: [4, 9, 3, 6, 8, 2] and D = 3 give C = 13 (blocks 4 + 9, 3 + 6, 8 + 2).\nPair or run? A given total, or a number to choose? Then choose the method.",
+      "options": [
+        "Slide a window over the boxes, adding boxes while the total is at most C.",
+        "Keep running totals with a notebook, and look up the total minus C.",
+        "Binary search on C from the heaviest box to the total. For each C, fill trips in order and count them. Keep the first C that needs at most D trips.",
+        "Sort the boxes from the heaviest to the lightest, then fill the trips."
+      ],
+      "correctAnswer": null,
+      "sourceScreenshot": "Screenshot 2026-11-22 080239.png",
+      "verification": "VERIFIED"
+    },
+    {
       "id": "day4-exercises-q11",
       "context": "exercises",
       "questionNumber": 11,
@@ -1193,6 +1402,23 @@ export const day4Data: DayData = {
       "sourceScreenshot": "Screenshot 2026-11-22 080430.png",
       "verification": "TRANSCRIBED",
       "correctAnswer": null
+    },
+    {
+      "id": "day4-exercises-q15",
+      "context": "exercises",
+      "questionNumber": 15,
+      "totalQuestions": 20,
+      "type": "single-choice",
+      "prompt": "A chit fund records its net money change each day, in hundreds of rupees. A day can be negative. n ≤ 100,000 days, each between -10^9 and 10^9. The manager wants the longest run of days in a row with a total of exactly K.\nExample: [4, 1, 4, -2, 3, -3, -2] and K = 1 give 6 (the days 1 to 6 total 1).\nIt is tempting to binary search on the length L. Pair or run? Any minus numbers? Which method is right?",
+      "options": [
+        "Binary search on the length L, and test whether some run of L days totals K.",
+        "Grow a window on the right and drop days from the left while the total is above K.",
+        "Sort the daily changes and use two fingers from both ends.",
+        "Keep running totals with a notebook of the first day each total appeared. Each day look up the total minus K."
+      ],
+      "correctAnswer": null,
+      "sourceScreenshot": "Screenshot 2026-11-22 080449.png",
+      "verification": "VERIFIED"
     },
     {
       "id": "day4-exercises-q16",
@@ -1264,22 +1490,56 @@ export const day4Data: DayData = {
       "correctAnswer": null
     },
     {
+      "id": "day4-recap-q1",
+      "context": "recap",
+      "questionNumber": 1,
+      "totalQuestions": 4,
+      "type": "single-choice",
+      "prompt": "Yesterday the days were numbered from 1 and the total of days i to j was P[j] - P[i - 1]. Today a coffee plantation numbers its days from 0: a = [4, 5, 2, 7], and P = [0, 4, 9, 11, 18] (P[0] = 0). Which gives the total of days l to r, both included?",
+      "options": [
+        "P[r + 1] - P[l]",
+        "P[r] - P[l]",
+        "P[r + 1] - P[l + 1]",
+        "P[r] - P[l - 1]"
+      ],
+      "correctAnswer": "P[r + 1] - P[l]",
+      "feedback": "P[k] is the total of the first k days. Days l to r (from 0) are the first r + 1 days without the first l days: P[r + 1] - P[l]. For l = 1, r = 3: P[4] - P[1] = 18 - 4 = 14 (5 + 2 + 7).",
+      "sourceScreenshot": "Day-4.mp4 @ 00:03 & 00:29",
+      "verification": "VERIFIED"
+    },
+    {
+      "id": "day4-recap-q2",
+      "context": "recap",
+      "questionNumber": 2,
+      "totalQuestions": 4,
+      "type": "single-choice",
+      "prompt": "Yesterday the notebook counted how often each total so far appeared, and we looked up total - K. Today a honey cooperative wants the runs of days with a total divisible by 3. a = [1, 2, 3, -1]. What goes in the notebook?",
+      "options": [
+        "The totals so far, looking up the total minus 3.",
+        "The day numbers, looking up the day minus 3.",
+        "The remainder of each total so far when divided by 3, looking up the same remainder.",
+        "The remainder of each total, looking up 3 minus today's remainder."
+      ],
+      "correctAnswer": null,
+      "sourceScreenshot": "Day-4.mp4 @ 00:08",
+      "verification": "VERIFIED"
+    },
+    {
       "id": "day4-recap-q3",
       "context": "recap",
       "questionNumber": 3,
       "totalQuestions": 4,
       "type": "single-choice",
-      "prompt": "Yesterday the notebook kept the first day of each total so that the run was the longest. A pickle factory now notebook?",
+      "prompt": "Yesterday the notebook kept the first day of each total so that the run was the longest. A pickle factory now wants the shortest run with a total of exactly K = 1. a = [-2, -2, 3, -1, 1, 1]. What changes in the notebook?",
       "options": [
         "Keep the first day of each total, and take the smaller length.",
         "Count how often each total appeared, and take the smallest count.",
         "Grow a window and drop days from the left while the total is above K.",
         "Replace the day of each total every time, and take the smaller length."
       ],
-      "correctAnswer": "D Replace the day of each total every time, and take the smaller length.",
+      "correctAnswer": null,
       "sourceScreenshot": "Day-4.mp4 @ 00:12",
-      "verification": "TRANSCRIBED",
-      "feedback": "D Replace the day of each total every time, and take the smaller length. Worked solution For the shortest run ending today we want the latest earlier day with total (today's total - K). So replace the day every time, and take the smaller length. On [-2, -2, 3, -1, 1, 1] the totals so far are -2, -4, -1, -2, -1, 0. On day 4 (counting from 0) the"
+      "verification": "VERIFIED"
     },
     {
       "id": "day4-recap-q4",

@@ -56,6 +56,57 @@ export function LessonContentRenderer({ daySlug, page }: LessonContentRendererPr
         <LessonVideoPlayer videos={page.videos!} lessonTitle={page.title} />
       )}
 
+      {/* Source-verified tables */}
+      {page.tables && page.tables.length > 0 && (
+        <div className="space-y-6">
+          {page.tables.map((tbl, tIdx) => (
+            <div
+              key={tIdx}
+              className="rounded-xl border border-[#252b36] bg-[#13161c] p-5"
+            >
+              {tbl.title && (
+                <p className="mb-3 text-sm font-medium text-gray-200">
+                  {tbl.title}
+                </p>
+              )}
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-[#252b36] bg-[#0b0d11]">
+                      {tbl.headers.map((h, hIdx) => (
+                        <th
+                          key={hIdx}
+                          className="border border-[#252b36] px-3.5 py-2.5 text-xs font-semibold text-white whitespace-nowrap"
+                        >
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {tbl.rows.map((row, rIdx) => (
+                      <tr
+                        key={rIdx}
+                        className="border-b border-[#252b36] hover:bg-[#1a1f29]/60 transition-colors"
+                      >
+                        {row.map((cell, cIdx) => (
+                          <td
+                            key={cIdx}
+                            className="border border-[#252b36] px-3.5 py-2 text-xs text-gray-200"
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* Source-extracted lesson sections */}
       {page.sections && page.sections.length > 0 ? (
         <div className="space-y-5">

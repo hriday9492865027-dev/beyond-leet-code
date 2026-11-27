@@ -367,6 +367,55 @@ export const day2Data: DayData = {
             "Send"
           ]
         }
+      ],
+      "tables": [
+        {
+          "title": "The same steps, to read at your own speed:",
+          "headers": [
+            "Window",
+            "Comes in",
+            "Goes out",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Days 1 to 3",
+              "",
+              "",
+              "6 + 0 + 4 = 10"
+            ],
+            [
+              "Days 2 to 4",
+              "9",
+              "6",
+              "10 + 9 - 6 = 13"
+            ],
+            [
+              "Days 3 to 5",
+              "2",
+              "0",
+              "13 + 2 - 0 = 15"
+            ],
+            [
+              "Days 4 to 6",
+              "7",
+              "4",
+              "15 + 7 - 4 = 18"
+            ],
+            [
+              "Days 5 to 7",
+              "3",
+              "9",
+              "18 + 3 - 9 = 12"
+            ],
+            [
+              "Days 6 to 8",
+              "5",
+              "2",
+              "12 + 5 - 2 = 15"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -598,6 +647,116 @@ export const day2Data: DayData = {
             "The shortest run is days 2 and 3."
           ]
         }
+      ],
+      "tables": [
+        {
+          "title": "The same steps, to read at your own speed. First, the longest run with at most 8 cans:",
+          "headers": [
+            "Day added",
+            "Total after adding",
+            "Days dropped",
+            "Window after dropping",
+            "Length"
+          ],
+          "rows": [
+            [
+              "1 (4 cans)",
+              "4",
+              "none",
+              "days 1 to 1",
+              "1"
+            ],
+            [
+              "2 (3 cans)",
+              "7",
+              "none",
+              "days 1 to 2",
+              "2"
+            ],
+            [
+              "3 (6 cans)",
+              "13",
+              "day 1, day 2",
+              "days 3 to 3",
+              "1"
+            ],
+            [
+              "4 (2 cans)",
+              "8",
+              "none",
+              "days 3 to 4",
+              "2"
+            ],
+            [
+              "5 (5 cans)",
+              "13",
+              "day 3",
+              "days 4 to 5",
+              "2"
+            ],
+            [
+              "6 (1 can)",
+              "8",
+              "none",
+              "days 4 to 6",
+              "3"
+            ],
+            [
+              "7 (3 cans)",
+              "11",
+              "day 4, day 5",
+              "days 6 to 7",
+              "2"
+            ]
+          ]
+        },
+        {
+          "title": "Now the shortest run with at least 9 cans:",
+          "headers": [
+            "Day added",
+            "Total after adding",
+            "Write the length, then drop",
+            "Window after dropping"
+          ],
+          "rows": [
+            [
+              "1",
+              "4",
+              "not enough yet",
+              "days 1 to 1"
+            ],
+            [
+              "2",
+              "7",
+              "not enough yet",
+              "days 1 to 2"
+            ],
+            [
+              "3",
+              "13",
+              "write 3, drop day 1; write 2, drop day 2",
+              "days 3 to 3"
+            ],
+            [
+              "4",
+              "8",
+              "not enough yet",
+              "days 3 to 4"
+            ],
+            [
+              "5",
+              "13",
+              "write 3, drop day 3",
+              "days 4 to 5"
+            ],
+            [
+              "6",
+              "8",
+              "not enough yet",
+              "days 4 to 6"
+            ]
+          ]
+        }
       ]
     },
     {
@@ -807,6 +966,87 @@ export const day2Data: DayData = {
             "When thewindowbreaks -Worked out",
             "Watched 117 seconds",
             "The total is 3."
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "title": "The same steps, to read at your own speed. Each cell is the window width on that day.",
+          "headers": [
+            "Day",
+            "A: at most 3",
+            "A: at most 2",
+            "B: at most 3",
+            "B: at most 2"
+          ],
+          "rows": [
+            [
+              "1",
+              "1",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "2",
+              "1",
+              "1",
+              "2",
+              "1"
+            ],
+            [
+              "3",
+              "2",
+              "1",
+              "2",
+              "2"
+            ],
+            [
+              "4",
+              "1",
+              "1",
+              "3",
+              "1"
+            ],
+            [
+              "5",
+              "2",
+              "1",
+              "2",
+              "1"
+            ],
+            [
+              "Total",
+              "7",
+              "4",
+              "10",
+              "5"
+            ]
+          ]
+        },
+        {
+          "title": "Which method?",
+          "headers": [
+            "Question",
+            "Brute force",
+            "Method"
+          ],
+          "rows": [
+            [
+              "The longest run with total at most 5",
+              "every run, about n^2 / 2",
+              "Sliding window (Day 2's lessons). Answer: 3 days."
+            ],
+            [
+              "Any two days with total exactly 4",
+              "every pair",
+              "Sort, then two pointers (Day 1's lessons). Not a run."
+            ],
+            [
+              "Runs with total exactly 3, if a day can be negative",
+              "every run",
+              "Not the window. Day 3's lesson."
+            ]
           ]
         }
       ]

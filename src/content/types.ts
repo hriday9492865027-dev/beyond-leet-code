@@ -11,6 +11,12 @@ export interface LessonSection {
   lines: string[];
 }
 
+export interface LessonTable {
+  title?: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface LessonPage {
   id: string;
   title: string;
@@ -20,6 +26,7 @@ export interface LessonPage {
   questionCount?: number;
   durationMinutes?: number;
   videos?: VideoEmbed[];
+  tables?: LessonTable[];
   sections?: LessonSection[];
 }
 
