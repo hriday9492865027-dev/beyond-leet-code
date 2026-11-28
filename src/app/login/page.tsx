@@ -105,7 +105,7 @@ function LoginForm() {
                       setError(null);
                     }
                   }}
-                  placeholder="e.g. 25L31A05X7"
+                  placeholder="Enter your roll number"
                   className="w-full rounded-lg border border-[#252b36] bg-[#0b0d11] py-2.5 pl-9 pr-3.5 text-sm uppercase text-white placeholder-gray-500 focus:border-blue-500 focus:outline-none"
                 />
               </div>
