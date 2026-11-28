@@ -34,7 +34,9 @@ export function ViewCounterBadge() {
           });
           if (res.ok) {
             const data = (await res.json()) as { count?: number };
-            window.localStorage.setItem(DEVICE_COUNTED_KEY, "1");
+            if (typeof data.count === "number" && data.count > 0) {
+              window.localStorage.setItem(DEVICE_COUNTED_KEY, "1");
+            }
             if (!cancelled && typeof data.count === "number") {
               setCount(data.count);
             }
@@ -59,12 +61,15 @@ export function ViewCounterBadge() {
     };
   }, []);
 
-  if (count === null) return null;
-
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#252b36] bg-[#13161c] px-3 py-1 text-xs text-gray-300">
+    <span
+      title="Unique device views"
+      className="inline-flex items-center gap-1.5 rounded-full border border-[#252b36] bg-[#13161c] px-3 py-1 text-xs text-gray-300"
+    >
       <Eye className="h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
-      <span>{count.toLocaleString()} unique views</span>
+      <span>
+        {count === null ? "— views" : `${count.toLocaleString()} unique ${count === 1 ? "view" : "views"}`}
+      </span>
     </span>
   );
 }

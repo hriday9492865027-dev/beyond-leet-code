@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Home, LogOut, Search, X } from "lucide-react";
 import { DayData } from "@/content/types";
 import { BrandLogo } from "./BrandLogo";
+import { ViewCounterBadge } from "./ViewCounterBadge";
 
 interface GurujadaTopBarProps {
   days: DayData[];
@@ -84,8 +85,11 @@ export function GurujadaTopBar({ days, activeDay }: GurujadaTopBarProps) {
           </Link>
         </div>
 
-        {/* Search trigger + Logged-in Roll No */}
+        {/* View counter + Search trigger + Logged-in Roll No */}
         <div className="flex items-center gap-2">
+          <div className="hidden sm:block">
+            <ViewCounterBadge />
+          </div>
           <button
             type="button"
             onClick={() => setOpen(true)}
