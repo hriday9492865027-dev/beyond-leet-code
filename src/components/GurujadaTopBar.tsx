@@ -99,7 +99,7 @@ export function GurujadaTopBar({ days, activeDay }: GurujadaTopBarProps) {
             <span>Search lessons &amp; topics...</span>
           </button>
 
-          {rollNo && (
+          {rollNo ? (
             <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#252b36] bg-[#0b0d11] px-2.5 py-1.5 text-xs">
               <span className="font-mono font-medium text-blue-300">{rollNo}</span>
               <button
@@ -112,6 +112,13 @@ export function GurujadaTopBar({ days, activeDay }: GurujadaTopBarProps) {
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
+          ) : (
+            <Link
+              href="/login"
+              className="rounded-lg border border-[#252b36] bg-[#0b0d11] px-3 py-1.5 text-xs font-medium text-gray-300 hover:border-blue-500/50 hover:text-white transition-colors"
+            >
+              Login
+            </Link>
           )}
         </div>
       </div>
